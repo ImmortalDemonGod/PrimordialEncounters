@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `docs/REPLICATION.md`
-**Commit:** `2e9148e`
-**Generated:** 2026-12-28T01:21:33Z
+**Commit:** `43c238f`
+**Previous:** `a89b216`
+**Generated:** 2026-12-28T01:28:54Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -17,12 +18,12 @@ classification:
   blast_radius: "docs/REPLICATION.md"
   classification_rationale: "Documentation only. No runtime behavior changes."
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:21:33Z"
+  classified_at: "2026-12-28T01:28:54Z"
 ```
 
 ## Claim(s)
 
-1. REPLICATION.md records the scaled control and the limits on production interpretation
+1. REPLICATION.md marks the first assignment invalid and records the one-nanosecond replay contract
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,13 +33,14 @@ classification:
 ### Class E (Intent Alignment)
 
 - **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29)
-- **Requirements Verified:** Approved Build Guide v3.1: qualify Mars tracking recovery without claiming independent detection
+- **Requirements Verified:** Approved v3.1 Task 2: reject any side channel that reveals the hidden assignment
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`2e9148e`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2e9148e7182f842672f5349829b20609d2dc0db8))
+**Scope Inventory** (SHA: [`43c238f`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/43c238fc1b65e7b85061468e796d067e8a8033d2))
 
-- [`docs/REPLICATION.md#L1-L44`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2e9148e7182f842672f5349829b20609d2dc0db8/docs/REPLICATION.md#L1-L44)
+- [`docs/REPLICATION.md#L40`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/43c238fc1b65e7b85061468e796d067e8a8033d2/docs/REPLICATION.md#L40)
+- [`docs/REPLICATION.md#L42-L47`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/43c238fc1b65e7b85061468e796d067e8a8033d2/docs/REPLICATION.md#L42-L47)
 
 ### Class A (Execution Evidence)
 
@@ -54,7 +56,7 @@ This file has no claim-specific execution evidence.
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | REPLICATION.md records the scaled control and the limits on ... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
+| 1 | REPLICATION.md marks the first assignment invalid and record... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C not collected | REVIEW MANUAL REVIEW |
 
 **Verdict summary:** 0 verified, 0 unverified, 2 manual review.
@@ -70,4 +72,4 @@ Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/ty
 
 ## Summary
 
-docs: document the conditional pilot and custody boundary
+docs: disqualify the earlier challenge and record quantized recovery
