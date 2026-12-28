@@ -1,5 +1,8 @@
 **Build a system that searches real Solar System tracking observations for primordial black hole (PBH) flybys.** First recover a hidden test signal after fitting real Mars ranging data. Then, if the original ephemeris fit can be accounted for, measure false alarms and determine which physical signals the search can resolve.
 
+**Execution erratum 1 to v3.1 (28 December 2026).** The [approved original](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f7cb5e720becfd767bac19319a749d9b24cc427/BUILD_GUIDE.md) remains the scientific specification. The runner now refuses combined forcing pending Task 4. Examples demonstrate baselines only. Use the conditional setup below and [replication instructions](docs/REPLICATION.md). Full-route commands remain future work.
+
+
 **Enduring scientific goal** Establish whether a PBH flyby leaves a recoverable signal in real tracking observations after orbital fitting. A paper-worthy contribution would demonstrate a detection method with calibrated false alarms or quantify where recovery fails under documented data, noise and fitting assumptions. Simulated perturbations are controls. A conditional pilot alone cannot establish either result.
 
 **Version 3.1 | Proposed final guide | 27 December 2026** • Preserved v3 • Combined review • V3 audit
@@ -60,10 +63,11 @@ Use the existing macOS external drive and Python 3.11. Verify capacity, free pac
 
 **Goal** Load both JPL files and show exactly what the unchanged project can run.
 
-**Requirements** Record OS, architecture, interpreter, packages and compiled REBOUND version. Resolve a compatible Python 3.11 environment with NumPy, SciPy, REBOUND, Matplotlib, tqdm, pytest, SpiceyPy and the selected time and fitting libraries. Check actual imports, including optional demo dependencies. Lock exact versions and hashes after validation. The current requirements are unpinned. Confirm the volume is mounted and writable. Before running the following commands set PE to a fresh external run directory, and redirect all tool caches there. Stop if any data or scratch path resolves to internal storage. Avoid legacy NPZ loading (#37).
+**Requirements** Record OS, architecture, interpreter, packages and compiled REBOUND version. Resolve a compatible Python 3.11 environment with NumPy, SciPy, REBOUND, Matplotlib, tqdm, pytest, SpiceyPy and the selected time and fitting libraries. Check actual imports, including optional demo dependencies. Lock exact versions and hashes after validation. The current requirements are unpinned. Confirm the volume is mounted and writable. The following archive-backed test requires separate inventory clearance. Before running the following commands set PE to a fresh external run directory, and redirect all tool caches there. Stop if any data or scratch path resolves to internal storage. Avoid legacy NPZ loading (#37).
 
 ```bash
-: ${PE:?Set PE to a fresh approved external directory}
+: "${PE:?Set PE to a fresh approved external directory}"
+export PE
 export TMPDIR="$PE/tmp" XDG_CACHE_HOME="$PE/cache" MPLCONFIGDIR="$PE/mpl"
 export PIP_CACHE_DIR="$PE/pip" PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
 mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$MPLCONFIGDIR" "$PIP_CACHE_DIR"
@@ -93,7 +97,7 @@ Preserve source hash and line, mission, transmitting and receiving station, raw 
 
 **Goal** Check a known orbit, then find one blinded injection in actual tracking measurements.
 
-**Requirements** The engine currently sets G = 4π² while the runner multiplies years by 2π and converts AU/day by 365.25/(2π). For the proposed internal clock retain τ = 2π × Julian years. Define D = 365.25 × 86400 seconds and A = 149597870700 metres. Set code G = GM☉ × (D/2π)² / A³ for solar mass ratios, with JPL GM☉ = 1.32712440041279419 × 10²⁰ m³/s². Convert velocities back on output. Remove reliance on equality to the impulse module’s G. Audit every affected caller and example. Explain changed physical values while keeping the public time, shape and label contract.
+**Requirements** The pre-calibration engine sets G = 4π² while the runner multiplies years by 2π and converts AU/day by 365.25/(2π). For the proposed internal clock retain τ = 2π × Julian years. Define D = 365.25 × 86400 seconds and A = 149597870700 metres. Set code G = GM☉ × (D/2π)² / A³ for solar mass ratios, with JPL GM☉ = 1.32712440041279419 × 10²⁰ m³/s². Convert velocities back on output. Remove reliance on equality to the impulse module’s G. Audit every affected caller and example. Explain changed physical values while keeping the public time, shape and label contract.
 
 **Acceptance evidence**
 
@@ -149,7 +153,7 @@ Keep the paper interpretation primary. Run the opposite x sign at the same epoch
 
 **Goal** Make the shared runner integrate a single physical encounter from the first sample.
 
-The [current runner](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37c41beefe9d1f47684803d4efa6c1dfccb5893a/src/simulation_runner.py#L74-L133) inserts a massive PBH at a placeholder position and then tries to kick body_3. That target is absent in the prior three-body test. A failed kick in that case does not protect other configurations. Use REBOUND gravity alone. Keep analytic impulses outside the integration path.
+The [pre-calibration runner](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37c41beefe9d1f47684803d4efa6c1dfccb5893a/src/simulation_runner.py#L74-L133) inserts a massive PBH at a placeholder position and then tries to kick body_3. That target is absent in the prior three-body test. A failed kick in that case does not protect other configurations. Use REBOUND gravity alone. Keep analytic impulses outside the integration path.
 
 **Requirements** Start the experimental arm with exactly one massive particle from explicit `position_au`, `velocity_au_day` and `mass_msun`. Remove the hardcoded position, automatic impulse, target and advance to closest approach. Allocate once after insertion, record both arms at day zero and keep PBH diagnostics separate from matched Solar System columns. Preserve the baseline tuple API. Reject nonpositive steps, invalid states and failed integrations explicitly.
 
@@ -157,7 +161,7 @@ For existing sampler calls preserve the #21 keys. Define an explicit documented 
 
 **Acceptance evidence**
 
-- [ ] Replace the [old kick-failure assertion](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37c41beefe9d1f47684803d4efa6c1dfccb5893a/tests/test_primordial_f004_walk.py) with a failing-on-call spy and real runs with and without a fourth body. Retain key, import and label coverage. Assert N versus N+1 bodies, matching initial planetary arrays, no time jump, unchanged inputs, a nonzero gravity response and agreement with a direct massive-particle reference. Test body permutations, out-of-window input and time-grid mismatch.
+- [ ] During full migration replace the interim refusal tests for the [old kick-failure assertion](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37c41beefe9d1f47684803d4efa6c1dfccb5893a/tests/test_primordial_f004_walk.py) with a failing-on-call spy and real runs with and without a fourth body. Retain key, import and label coverage. Assert N versus N+1 bodies, matching initial planetary arrays, no time jump, unchanged inputs, a nonzero gravity response and agreement with a direct massive-particle reference. Test body permutations, out-of-window input and time-grid mismatch.
 
 - [ ] Exercise two fixed member inputs through the shared paired runner and compare each to serial results. Show a duplicated-force negative control fails the test. Document remaining ensemble limitations under #33 and #49. Do not mark #29 complete until its ensemble and baseline criteria are independently demonstrated.
 
@@ -233,31 +237,46 @@ For the pilot, use the single hidden pair and nuisance test in Task 2. The bank,
 
 **Demonstrate the improvement.** Compare with the [pinned public package](https://github.com/benvlehmann/pbh_encounters/tree/b047b20ffb33f74e34ab6aadcf13deb37ac1f068). Record a source path or reproducible receipt for each capability on both sides. Cover simulation conventions, real DSN ingestion, two-way prediction, blinded postfit recovery, calibrated false alarms and offline replay. Show the saved pass IDs and independently recovered hidden amplitude for our implementation. Mark undocumented or untested capabilities unknown. Report only demonstrated improvements. Claims about speed, accuracy or sensitivity require a matched head-to-head run.
 
-**Requirements** Implement the proposed README commands below. Use an empty external run tree and verified offline wheels. Acquire once, then copy only the allowed development inputs for the verifier and skip acquisition during replay. The second acquisition preserves the first manifest. Run only the commands for the qualified scope. Keep the custodian key separate until score hashes are recorded. The scorer runs in a separate offline workspace with only approved code, configuration and blinded bundle. Exclude original measurements, private labels, logs and filenames that reveal assignment.
+**Archive boundary.** Only an authorized inventory operator may use the frozen eleven files and the verified offline wheels below. Setup downloads nothing. The real-report test and report command hash the complete files and parse every row for schema, duplicates and counts before retaining 2007. A development CSV alone cannot satisfy those checks. Without fresh inventory clearance, leave PE unset, run synthetic tests only and report the real-report skip as a hold. No sealed fitting or scoring. Never give the scorer the source tree containing data.
+
+Use Task 1 external storage and cache checks. Stage verified wheels under wheels and the eleven frozen files under inputs. The independent verifier skips acquisition and must have inventory clearance for the report. Fresh outputs stay outside Git.
 
 ```bash
+set -eu
+: "${PE:?set an approved external root}"
+export PE
+python3.11 -c 'import os, sys; sys.exit(0 if os.environ.get("PE") else 1)'
 python3.11 -m venv "$PE/venv"
 . "$PE/venv/bin/activate"
 python -m pip install --no-index --find-links "$PE/wheels" --require-hashes -r requirements.lock
-python -m pytest -p no:cacheprovider -vv -ra tests
-python -m src.flyby_benchmark acquire --config config/tran-v3.json --out "$PE/inputs"
+python -m pip check
+# Initial inventory operator only. Omit during independent verification.
 python -m src.search_readiness acquire --config config/mars-pilot.json --inputs "$PE/inputs"
+python -m pytest -p no:cacheprovider -vv -ra tests
+python -m src.pilot_report --config config/mars-pilot.json --inputs "$PE/inputs" --out "$PE/report-new"
 ```
 
-**Pilot replay for every route** The independent custodian prepares the selected copies and matching public model inputs. The scorer sees only the blind directory. After the custodian records the score digest and releases the key, the verifier checks the measurements, signs the verdict and repeats scoring in a fresh directory. Keep private files on the external volume.
+**Pilot replay for every route** The independent custodian prepares the selected copies and matching public model inputs. The scorer sees only the blind directory. Use distinct offline role roots. Deny the scorer network, original data, earlier scores and private material. Witness the score before key access. The verifier independently repeats scoring and checks the measurements before issuing a verdict. Keep private files on the external volume.
 
 ```bash
-# Custodian only
+# Custodian only for a new challenge. Never regenerate a witnessed pair.
 python -m src.search_readiness prepare-pilot --config config/mars-pilot.json --inputs "$PE/inputs" --blind "$PE/blind" --private "$PE/private" --offline
 # Isolated scorer only
 python -m src.search_readiness pilot --config config/mars-pilot.json --blind "$PE/blind" --out "$PE/early" --offline
-# Verifier after score commitment
+```
+
+**Stop before audit.** Follow [Blind roles](docs/REPLICATION.md#blind-roles). The custodian records the witnessed score digest in private/witness.sha256. The verifier places committed outputs in early and independent blind_scores.json, pilot_ids.csv, pilot_residuals.csv and verifier.json in the sibling replay directory. Verify QR and the nuisance control independently. Keep these files out of the scorer environment.
+
+```bash
+# Verifier after score commitment and independent replay
 python -m src.search_readiness audit --run "$PE/early" --private "$PE/private" --scope conditional --offline
 ```
 
 **Full replay after qualification and sizing**
 
 ```bash
+# Future full route only. This module and configuration are unavailable in the pilot.
+python -m src.flyby_benchmark acquire --config config/tran-v3.json --out "$PE/inputs"
 python -m src.flyby_benchmark baseline --config config/tran-v3.json --inputs "$PE/inputs" --out "$PE/control" --offline
 python -m src.flyby_benchmark pair --config config/tran-v3.json --inputs "$PE/inputs" --out "$PE/pair" --offline
 python -m src.flyby_benchmark verify --config config/tran-v3.json --inputs "$PE/inputs" --control "$PE/control" --pair "$PE/pair" --out "$PE/checks" --offline
