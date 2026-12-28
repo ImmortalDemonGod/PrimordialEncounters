@@ -2,9 +2,10 @@
 
 import numpy as np
 import pytest
+
+from src.light_time import equivalent
 from src.ranging import parse_pass
 from src.recovery import score
-from src.light_time import equivalent
 
 
 def test_timestamp():

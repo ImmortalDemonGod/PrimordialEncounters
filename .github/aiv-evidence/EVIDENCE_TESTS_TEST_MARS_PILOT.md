@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_mars_pilot.py`
-**Commit:** `70a8401`
-**Generated:** 2026-12-28T01:14:58Z
+**Commit:** `5cda733`
+**Previous:** `6bf1bb3`
+**Generated:** 2026-12-28T01:17:08Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -17,12 +18,12 @@ classification:
   blast_radius: "tests/test_mars_pilot.py"
   classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:14:58Z"
+  classified_at: "2026-12-28T01:17:08Z"
 ```
 
 ## Claim(s)
 
-1. test_refit rejects an unidentifiable template
+1. test_timestamp checks the measured duration remains unchanged
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -36,19 +37,17 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`70a8401`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/70a8401e6307a4a7945bba494550433841cce9af))
+**Scope Inventory** (SHA: [`5cda733`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/5cda733b397b238d96fa25f8e67340c2bf09c2d1))
 
-- [`tests/test_mars_pilot.py#L1-L28`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/70a8401e6307a4a7945bba494550433841cce9af/tests/test_mars_pilot.py#L1-L28)
+- [`tests/test_mars_pilot.py#L5-L6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/5cda733b397b238d96fa25f8e67340c2bf09c2d1/tests/test_mars_pilot.py#L5-L6)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`test_timestamp`** (L1-L28): FAIL -- WARNING: No tests import or call `test_timestamp`
-- **`test_time_units`** (unknown): FAIL -- WARNING: No tests import or call `test_time_units`
-- **`test_refit`** (unknown): FAIL -- WARNING: No tests import or call `test_refit`
+- **`<module>`** (L5-L6): FAIL -- WARNING: No tests import or call `<module>`
 
-**Coverage summary:** 0/3 symbols verified by tests.
+**Coverage summary:** 0/1 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -73,31 +72,31 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+6bf1bb3 test: cover tag correction and nuisance absorption
 37cac2a test: reproduce wrong orbit under the production clock
 6557cb2 fix(n_body): guarded _label_of() everywhere + pin kick no-op — completes the label machinery (review #52/#54, CodeRabbit)
 f3e9458 test(primordial-f004-walk-tests): tests/test_primordial_f004_walk.py
 926396d test(primordial-f004-walk-tests): tests/primordial-f004-walk.bug-catalog.md
-39900e0 ownership: write out 'astronomical_units' in full — no half-abbreviated names
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | test_refit rejects an unidentifiable template | symbol | 0 tests call `test_refit` | FAIL UNVERIFIED |
+| 1 | test_timestamp checks the measured duration remains unchange... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
-**Verdict summary:** 1 verified, 1 unverified, 0 manual review.
+**Verdict summary:** 1 verified, 0 unverified, 1 manual review.
 ---
 
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/3 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/1 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-test: cover tag correction and nuisance absorption
+style: group pilot test imports
