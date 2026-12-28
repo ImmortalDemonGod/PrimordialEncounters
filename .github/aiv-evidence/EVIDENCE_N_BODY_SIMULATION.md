@@ -1,9 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/n_body_simulation.py`
-**Commit:** `37cac2a`
-**Previous:** `ecf63ff`
-**Generated:** 2026-12-28T01:12:59Z
+**Commit:** `2d812a2`
+**Previous:** `37b6056`
+**Generated:** 2026-12-28T23:24:07Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -16,14 +16,14 @@ classification:
   sod_mode: S1
   critical_surfaces: []
   blast_radius: "src/n_body_simulation.py"
-  classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
+  classification_rationale: "Wrong force or replay semantics can invalidate a conditional measurement"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:12:59Z"
+  classified_at: "2026-12-28T23:24:07Z"
 ```
 
 ## Claim(s)
 
-1. NBodySimulation uses a solar gravitational parameter consistent with the internal clock
+1. The integrator uses G_CODE and refuses a superposed impulse before time or velocity changes
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,29 +32,37 @@ classification:
 
 ### Class E (Intent Alignment)
 
-- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29)
-- **Requirements Verified:** Approved Build Guide v3.1: qualify Mars tracking recovery without claiming independent detection
+- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900](https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900)
+- **Requirements Verified:** Build Guide v3.1 Tasks 2 and 8, verified calibration and conditional replay corrections
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`37cac2a`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/37cac2a19d66b9490a5f782ed5a1ab6d1dbf9177))
+**Scope Inventory** (SHA: [`2d812a2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2d812a2237b1bf6dc889873404d92c9d44fe536d))
 
-- [`src/n_body_simulation.py#L4-L5`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37cac2a19d66b9490a5f782ed5a1ab6d1dbf9177/src/n_body_simulation.py#L4-L5)
-- [`src/n_body_simulation.py#L40-L41`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37cac2a19d66b9490a5f782ed5a1ab6d1dbf9177/src/n_body_simulation.py#L40-L41)
+- [`src/n_body_simulation.py#L2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L2)
+- [`src/n_body_simulation.py#L4-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L4-L7)
+- [`src/n_body_simulation.py#L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L13)
+- [`src/n_body_simulation.py#L36`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L36)
+- [`src/n_body_simulation.py#L206-L207`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L206-L207)
+- [`src/n_body_simulation.py#L233-L234`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L233-L234)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`NBodySimulation`** (L4-L5): PASS -- 1 test(s) call `NBodySimulation` directly
+- **`NBodySimulation`** (L2): PASS -- 3 test(s) call `NBodySimulation` directly
+  - `tests/test_force_safety.py::test_impulse_points_toward_flyby`
+  - `tests/test_force_safety.py::test_disabled_kick_cannot_mutate_integrator`
   - `tests/test_primordial_f004_walk.py::test_particle_labels_resolve_in_particle_data`
-- **`NBodySimulation.__init__`** (L40-L41): FAIL -- WARNING: No tests import or call `__init__`
+- **`NBodySimulation.__init__`** (L4-L7): FAIL -- WARNING: No tests import or call `__init__`
+- **`NBodySimulation.apply_analytic_kick`** (L13): PASS -- 1 test(s) call `apply_analytic_kick` directly
+  - `tests/test_force_safety.py::test_disabled_kick_cannot_mutate_integrator`
 
-**Coverage summary:** 1/2 symbols verified by tests.
+**Coverage summary:** 2/3 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
-- **ruff:** 24 error(s)
+- **ruff:** All checks passed
 - **mypy:** Found 2 errors in 2 files (checked 1 source file)
 
 ### Class C (Negative Evidence)
@@ -75,31 +83,31 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
-37cac2a test: reproduce wrong orbit under the production clock
-6557cb2 fix(n_body): guarded _label_of() everywhere + pin kick no-op — completes the label machinery (review #52/#54, CodeRabbit)
-f3e9458 test(primordial-f004-walk-tests): tests/test_primordial_f004_walk.py
-926396d test(primordial-f004-walk-tests): tests/primordial-f004-walk.bug-catalog.md
-39900e0 ownership: write out 'astronomical_units' in full — no half-abbreviated names
+db5ae31 test: specify calibrated impulses and reject combined forcing
+ec0c6bf test: verify both fixed-mask injection orders and duration-cut failure
+cce1b89 test: enumerate all mandatory replay attestations
+6edf7ae test: challenge mismatched replay ledger and amplitude
+fb1fd90 test: separate ledger checks from report execution
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | NBodySimulation uses a solar gravitational parameter consist... | symbol | 1 test(s) call `NBodySimulation` | PASS VERIFIED |
+| 1 | The integrator uses G_CODE and refuses a superposed impulse ... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
-**Verdict summary:** 2 verified, 0 unverified, 0 manual review.
+**Verdict summary:** 1 verified, 0 unverified, 1 manual review.
 ---
 
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/2 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (2/3 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-fix: calibrate gravity to the runner clock
+fix: reject combined kicks before integration or particle mutation

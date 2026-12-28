@@ -1,20 +1,16 @@
-import rebound
 import numpy as np
-# Import the analytic impulse calculation function
-from .analytic_impulse import calculate_velocity_kick
-from .constants import ASTRONOMICAL_UNIT_KM, DAYS_PER_JULIAN_YEAR, SECONDS_PER_DAY
+import rebound
 
-# Define conversion factor for velocity: (AU/day) to (AU / (yr/2pi))
-# 1 yr = 365.25 days => 1 day = 1/365.25 yr
-# 1 day = (2*pi / 365.25) * (yr/2pi)
-# AU/day = AU / ( (2*pi / 365.25) * (yr/2pi) ) = (365.25 / (2*pi)) * AU/(yr/2pi)
-VELOCITY_DAY_TO_REBOUND = 365.25 / (2.0 * np.pi)
+from .constants import DAYS_PER_CODE_TIME, G_CODE
+
+VELOCITY_DAY_TO_REBOUND = DAYS_PER_CODE_TIME
+LEGACY_ERROR = "Combined PBH gravity and analytic kicks are disabled pending #29."
 
 class NBodySimulation:
     """
     Handles the setup and execution of N-body simulations using REBOUND,
     specifically for simulating the Solar System with an additional PBH.
-    Includes functionality to apply analytic impulse kicks.
+    Analytic impulse estimates must remain separate from the integration.
     """
     def __init__(self, integrator='whfast', time_step=None):
         """
@@ -37,8 +33,7 @@ class NBodySimulation:
         self._time_step = time_step
 
         # Set simulation units (AU, Solar Masses, yr/2pi)
-        seconds_per_unit = DAYS_PER_JULIAN_YEAR * SECONDS_PER_DAY / (2 * np.pi)
-        self.sim.G = 1.32712440041279419e20 * seconds_per_unit**2 / (ASTRONOMICAL_UNIT_KM * 1000)**3
+        self.sim.G = G_CODE
 
         if time_step is not None:
              # Check if integrator requires dt (like whfast)
@@ -208,109 +203,8 @@ class NBodySimulation:
          return None, None
 
     def apply_analytic_kick(self, pbh_label, target_body_label):
-        """
-        Calculates and applies an analytic impulse kick to a target body due to a PBH encounter.
-
-        Assumes the simulation is at the initial time (t=0) where initial positions/velocities
-        are used for the kick calculation. Integrates to the time of closest approach (t_ca),
-        applies the kick, and leaves the simulation at t_ca.
-
-        Args:
-            pbh_label (str): The label of the PBH particle in the simulation.
-            target_body_label (str): The label of the Solar System body to apply the kick to.
-
-        Returns:
-            bool: True if the kick was successfully applied, False otherwise.
-        """
-        print(f"\nApplying analytic kick from '{pbh_label}' to '{target_body_label}'...")
-        initial_time_years = self.get_simulation_time()
-        # We calculate the kick based on the state at the *current* simulation time.
-        # The analytic formula assumes this state is the 'initial' state for the encounter.
-        print(f"Calculating kick based on state at t = {initial_time_years:.4f} years.")
-
-        # Get initial states at current time
-        pbh_pos, pbh_vel = self.get_particle_state(pbh_label)
-        body_pos, body_vel = self.get_particle_state(target_body_label)
-        pbh_mass = None
-        for i, p in enumerate(self.sim.particles):
-             if self._label_of(i) == pbh_label:
-                 pbh_mass = p.m
-                 break
-
-        if pbh_pos is None or body_pos is None or pbh_mass is None:
-            print("Error: Could not find PBH or target body, or PBH mass. Kick not applied.")
-            return False
-
-        # Calculate kick and time of closest approach using the analytic module
-        print("Calculating delta_v and t_ca using analytic_impulse module...")
-        delta_v, t_ca_rebound_relative = calculate_velocity_kick(
-            pbh_mass=pbh_mass,
-            pbh_position=pbh_pos,
-            pbh_velocity=pbh_vel,
-            body_position=body_pos,
-            body_velocity=body_vel
-        )
-        # t_ca is relative to the current simulation time
-        t_ca_years_relative = t_ca_rebound_relative / (2 * np.pi)
-        t_ca_absolute_rebound = self.sim.t + t_ca_rebound_relative
-        t_ca_absolute_years = t_ca_absolute_rebound / (2 * np.pi)
-
-
-        print(f"  Calculated delta_v: {delta_v} AU/(yr/2pi)")
-        print(f"  Calculated t_ca (relative): {t_ca_rebound_relative:.4f} rebound units = {t_ca_years_relative:.4f} years")
-        print(f"  Absolute time of closest approach: {t_ca_absolute_years:.4f} years")
-
-
-        if np.allclose(delta_v, 0):
-             print("Calculated delta_v is zero. No kick applied.")
-             # Optionally integrate to t_ca anyway if needed for consistency?
-             # self.integrate_to_time(t_ca_absolute_years)
-             return True # Technically successful, just no change.
-
-        if t_ca_rebound_relative <= 0:
-             # This means closest approach already happened relative to the current time.
-             # The impulse approximation assumes instantaneous kick at t_ca.
-             # Applying it now might be inaccurate.
-             print(f"Warning: Calculated relative t_ca ({t_ca_years_relative:.4f} years) is non-positive. "
-                   "Closest approach is in the past relative to current time. Applying kick at current time.")
-             t_apply_rebound = self.sim.t
-             t_apply_years = self.get_simulation_time()
-        else:
-             t_apply_rebound = t_ca_absolute_rebound
-             t_apply_years = t_ca_absolute_years
-
-
-        # Integrate simulation precisely to the time of kick application
-        self.integrate_to_time(t_apply_years)
-
-        # Find the target particle object again (its state might have changed slightly)
-        target_particle = None
-        target_index = -1
-        for i, p in enumerate(self.sim.particles):
-            particle_label = self._particle_labels[i] if i < len(self._particle_labels) else f"particle_{i}"
-            if particle_label == target_body_label:
-                target_particle = p
-                target_index = i
-                break
-
-        if target_particle is None:
-             # Should not happen if found initially, but check anyway
-             print(f"Error: Could not find target body '{target_body_label}' at t_apply={t_apply_years:.4f} years. Kick not applied.")
-             # Potentially rewind simulation? For now, just report error.
-             return False
-
-        # Apply the kick by modifying the particle's velocity
-        print(f"Applying delta_v to '{target_body_label}' at t = {self.get_simulation_time():.4f} years...")
-        vel_before = np.array([target_particle.vx, target_particle.vy, target_particle.vz])
-        print(f"  Velocity before kick: [{vel_before[0]:.4e}, {vel_before[1]:.4e}, {vel_before[2]:.4e}]")
-        target_particle.vx += delta_v[0]
-        target_particle.vy += delta_v[1]
-        target_particle.vz += delta_v[2]
-        vel_after = np.array([target_particle.vx, target_particle.vy, target_particle.vz])
-        print(f"  Velocity after kick:  [{vel_after[0]:.4e}, {vel_after[1]:.4e}, {vel_after[2]:.4e}]")
-
-        print(f"Analytic kick successfully applied. Simulation time is now at t_apply = {self.get_simulation_time():.4f} years.")
-        return True
+        """Reject combined forcing before integrating or mutating a particle."""
+        raise RuntimeError(LEGACY_ERROR)
 
     def get_particle_data(self):
         """
@@ -336,68 +230,5 @@ class NBodySimulation:
         return particles_data
 
 
-# Example Usage (modified to use apply_analytic_kick)
-if __name__ == '__main__':
-    print("Running NBodySimulation example with Analytic Kick...")
-
-    # Initialize simulation
-    simulation = NBodySimulation(integrator='ias15') # IAS15 is good for varying timescales
-
-    # Add Solar System bodies at t=0
-    simulation.add_solar_system(date="2025-04-10 00:00") # Use current date for example
-
-    # Define PBH parameters (using analytic_impulse example values for consistency)
-    pbh_mass = 1e-10  # M_sun
-    pbh_position = [-10.0, 0.1, 0.0] # AU
-    # Velocity needs conversion from analytic example (AU/day) if different, but analytic_impulse now uses rebound units
-    # analytic_impulse example: 5510 AU/(yr/2pi)
-    pbh_velocity = [5510.0, 0, 0] # AU/(yr/2pi)
-    pbh_label = "PBH_Encounter"
-
-    # Add the PBH
-    simulation.add_pbh(mass=pbh_mass, position=pbh_position, velocity=pbh_velocity, label=pbh_label)
-
-    # Target body for the kick
-    target = "Earth"
-
-    # Get initial state for reference
-    print("\nInitial States (t=0):")
-    initial_data = simulation.get_particle_data()
-    for p in initial_data:
-         # Use numpy array formatting for cleaner output
-         pos_str = np.array2string(p['position'], precision=3, floatmode='fixed', sign=' ')
-         vel_str = np.array2string(p['velocity'], precision=3, floatmode='fixed', sign=' ')
-         print(f"  {p['label']:<10}: Pos={pos_str}, Vel={vel_str}")
-
-    # Apply the analytic kick
-    kick_applied = simulation.apply_analytic_kick(pbh_label=pbh_label, target_body_label=target)
-
-    if kick_applied:
-        # Simulation time is now at t_ca (or current time if t_ca was past)
-        time_after_kick = simulation.get_simulation_time()
-        print(f"\nSimulation state at t = {time_after_kick:.4f} years (after kick attempt):")
-        state_at_kick_time = simulation.get_particle_data()
-        for p in state_at_kick_time:
-             # Highlight the kicked body
-             marker = " <<< KICKED" if p['label'] == target else ""
-             pos_str = np.array2string(p['position'], precision=3, floatmode='fixed', sign=' ')
-             vel_str = np.array2string(p['velocity'], precision=3, floatmode='fixed', sign=' ')
-             print(f"  {p['label']:<10}: Pos={pos_str}, Vel={vel_str}{marker}")
-
-        # Optionally, continue simulation after the kick
-        duration_after_kick = 10.0 # Simulate for 10 more years
-        print(f"\nContinuing simulation for {duration_after_kick:.2f} years after the kick...")
-        simulation.run_simulation(duration=duration_after_kick)
-
-        # Get final particle data
-        final_data = simulation.get_particle_data()
-        print("\nFinal particle data (t = {:.4f} years):".format(simulation.get_simulation_time()))
-        for particle in final_data:
-            pos_str = np.array2string(particle['position'], precision=3, floatmode='fixed', sign=' ')
-            vel_str = np.array2string(particle['velocity'], precision=3, floatmode='fixed', sign=' ')
-            print(f"  {particle['label']:<10}: Mass={particle['mass']:.2e}, Pos={pos_str}, Vel={vel_str}")
-    else:
-        print("\nAnalytic kick was not applied.")
-
-    print(f"\nFinal simulation time: {simulation.get_simulation_time():.4f} years")
-    print("\nNBodySimulation example finished.")
+if __name__ == "__main__":
+    print("For the offline baseline example run python -m src.simulation_runner")
