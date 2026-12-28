@@ -1,7 +1,12 @@
 import numpy as np
 
-# Gravitational constant in simulation units (AU^3 / (M_sun * (yr/2pi)^2))
-G = 4 * np.pi**2
+from .constants import (
+    DAYS_PER_CODE_TIME,
+    G_CODE,
+    KILOMETERS_PER_SECOND_TO_ASTRONOMICAL_UNITS_PER_DAY,
+)
+
+G = G_CODE  # Preserve the public name for the standalone impulse estimator.
 
 def calculate_velocity_kick(pbh_mass, pbh_position, pbh_velocity, body_position, body_velocity):
     """
@@ -61,9 +66,8 @@ def calculate_velocity_kick(pbh_mass, pbh_position, pbh_velocity, body_position,
     # delta_v_mag = (2 * G * M_pbh) / (b * v_rel)
     delta_v_magnitude = (2 * G * pbh_mass) / (b * v_rel_mag)
 
-    # Direction of the kick is opposite to the relative position vector at closest approach
-    # kick_direction = -r_ca / |r_ca| = -r_ca / b
-    kick_direction = -r_ca / b
+    # r_ca points from the target toward the perturber. Gravity is attractive.
+    kick_direction = r_ca / b
 
     # Calculate the final delta-v vector
     delta_v = delta_v_magnitude * kick_direction
@@ -101,14 +105,14 @@ if __name__ == "__main__":
     pbh_mass_example = 1e-10  # M_sun
     # Initial PBH state (example: coming from -x direction towards origin)
     pbh_position_example = np.array([-10.0, 0.1, 0.0]) # AU
-    # Velocity approx 200 km/s -> 94.8 AU/day -> 94.8 * 365.25 / (2*pi) AU/(yr/2pi) ~= 5510 AU/(yr/2pi)
-    pbh_velocity_example = np.array([5510.0, 0, 0]) # AU/(yr/2pi)
+    speed = 200 * KILOMETERS_PER_SECOND_TO_ASTRONOMICAL_UNITS_PER_DAY * DAYS_PER_CODE_TIME
+    pbh_velocity_example = np.array([speed, 0, 0])
 
     # Example Body (e.g., Earth at perihelion)
     # Initial Earth state
     earth_position_example = np.array([1.0, 0, 0]) # AU
     # Velocity approx 30 km/s -> 0.0172 AU/day -> 0.0172 * 365.25 / (2*pi) AU/(yr/2pi) ~= 1.0 AU/(yr/2pi)
-    earth_velocity_example = np.array([0, 1.0, 0]) # AU/(yr/2pi)
+    earth_velocity_example = np.array([0, np.sqrt(G_CODE), 0]) # AU/(yr/2pi)
 
     print("Calculating velocity kick...")
     try:
@@ -147,7 +151,7 @@ if __name__ == "__main__":
 
         # Note: Applying the kick assumes it happens *instantaneously* at t=0
         # A more accurate simulation would evolve the body to t_ca, apply kick, then evolve further.
-        # Or, integrate the kick into the N-body simulation at the correct time.
+        # Keep this estimate separate from any integrated massive perturber.
         final_state = apply_kick(initial_state, delta_v_kick)
         print(f"Final state after kick (applied at t=0): {final_state}")
 

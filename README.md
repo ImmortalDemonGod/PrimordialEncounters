@@ -1,5 +1,9 @@
 # PrimordialEncounters
 
+## Why this project exists
+
+Can we recover the signal of a primordial black hole flyby in real Solar System tracking data after fitting planetary orbits? We aim to find out by injecting known signals into measured data, repeating the fit and counting recoveries and false alarms. Our goal is a validated detection method or a defensible account of which signals the data cannot resolve and why.
+
 *If dark matter is made of primordial black holes, could we catch one crossing the Solar System?*
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
@@ -49,7 +53,7 @@ A favorable single close encounter, a heavy PBH (around 10^21 to 10^22 g) passin
 | `n_body_simulation.py` | REBOUND N-body engine (`NBodySimulation`) | done |
 | `analytic_impulse.py` | Impulse approximation, dv = 2GM/(b*v) | done |
 | `residual_analysis.py` | Residuals, stats, **`q_fom`** (Eq. 17) | done |
-| `ensemble_runner.py` | Parallel Monte Carlo ensembles, detection rates | hardening |
+| `ensemble_runner.py` | Parallel ensemble launch disabled pending #29 | hardening |
 | `synthetic_data.py` | Synthetic noisy observations | done |
 | `visualization.py` | Trajectory, residual, and detection-rate plots | done |
 | Parameter recovery | Infer PBH mass and trajectory; likelihood-ratio test vs. null | planned |
@@ -61,9 +65,9 @@ PrimordialEncounters/
 │   ├── parameter_sampler.py     # PBH encounter sampling
 │   ├── n_body_simulation.py     # REBOUND wrapper / integration engine
 │   ├── analytic_impulse.py      # analytic velocity-kick approximation
-│   ├── simulation_runner.py     # paired baseline + perturbed runs
+│   ├── simulation_runner.py     # baseline only pending #29
 │   ├── residual_analysis.py     # residuals, stats, q_fom
-│   ├── ensemble_runner.py       # Monte Carlo ensembles, detection rates
+│   ├── ensemble_runner.py       # ensemble launch disabled pending #29
 │   ├── synthetic_data.py        # synthetic observations
 │   └── visualization.py         # plotting
 ├── tests/                       # pytest suite (q_fom fully covered)
@@ -72,6 +76,19 @@ PrimordialEncounters/
 ```
 
 ---
+
+## Replay the conditional Mars pilot
+
+Use Python 3.11 and the [offline replication instructions](docs/REPLICATION.md) to prepare the locked environment and the frozen eleven-file external snapshot. Only with archive inventory clearance, the following commands ingest that local snapshot and reproduce the 46-pass report. Choose a fresh report directory.
+
+```bash
+: "${PE:?Set PE to the external run root}"
+export PE
+python -m src.search_readiness acquire --config config/mars-pilot.json --inputs "$PE/inputs"
+python -m src.pilot_report --config config/mars-pilot.json --inputs "$PE/inputs" --out "$PE/report-new"
+```
+
+The paired pilot uses direct IAS15 gravity. Pending [#29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29), legacy PBH requests, ensemble launches and integrated kicks raise RuntimeError. The standalone impulse is an estimate only. Use `python -m src.simulation_runner` or `python -m src.ensemble_runner` for a baseline demonstration. The corrected clock changes physical trajectories. Do not mix older outputs with this run. The amplified test establishes local recovery only. Production and scientific sensitivity remain unqualified.
 
 ## Getting started
 

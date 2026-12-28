@@ -1,9 +1,10 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/n_body_simulation.py`
-**Commit:** `cd48eb7`
-**Previous:** `659fd42`
-**Generated:** 2026-07-07T16:25:56Z
+**Commit:** `af59304fd33ea679768a18c5c8cc4dcae1bf00af`
+**Baseline:** `2d812a2237b1bf6dc889873404d92c9d44fe536d`
+**Previous:** `37b6056`
+**Generated:** 2026-12-28T23:24:07Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -12,18 +13,18 @@
 
 ```yaml
 classification:
-  risk_tier: R1
-  sod_mode: S0
+  risk_tier: R2
+  sod_mode: S1
   critical_surfaces: []
   blast_radius: "src/n_body_simulation.py"
-  classification_rationale: "R1"
+  classification_rationale: "Wrong force or replay semantics can invalidate a conditional measurement"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-07-07T16:25:56Z"
+  classified_at: "2026-12-28T23:24:07Z"
 ```
 
 ## Claim(s)
 
-1. implements the converged plan for the finding per its acceptance condition
+1. The integrator uses G_CODE and refuses a superposed impulse before time or velocity changes
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,59 +33,84 @@ classification:
 
 ### Class E (Intent Alignment)
 
-- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a849b88a021ebbf97bb5178d2c159ab79ed97c45/audit/02-static-audit.md#L21](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a849b88a021ebbf97bb5178d2c159ab79ed97c45/audit/02-static-audit.md#L21)
-- **Requirements Verified:** write-code: implement the converged plan within scope
+- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900](https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900)
+- **Requirements Verified:** Build Guide v3.1 Tasks 2 and 8, verified calibration and conditional replay corrections
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`cd48eb7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc))
+**Scope Inventory** (SHA: [`af59304`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/af59304fd33ea679768a18c5c8cc4dcae1bf00af))
 
-- [`src/n_body_simulation.py#L31-L32`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L31-L32)
-- [`src/n_body_simulation.py#L88-L89`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L88-L89)
-- [`src/n_body_simulation.py#L91-L96`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L91-L96)
-- [`src/n_body_simulation.py#L117`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L117)
-- [`src/n_body_simulation.py#L119-L120`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L119-L120)
-- [`src/n_body_simulation.py#L182-L183`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L182-L183)
-- [`src/n_body_simulation.py#L269-L272`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L269-L272)
-- [`src/n_body_simulation.py#L274`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L274)
+- [`src/n_body_simulation.py#L2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L2)
+- [`src/n_body_simulation.py#L4-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L4-L7)
+- [`src/n_body_simulation.py#L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L13)
+- [`src/n_body_simulation.py#L36`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L36)
+- [`src/n_body_simulation.py#L206-L207`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L206-L207)
+- [`src/n_body_simulation.py#L233-L234`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L233-L234)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`NBodySimulation`** (L31-L32): FAIL -- WARNING: 1 file(s) import `NBodySimulation` but 0 tests call it directly
-  - Imported by: `tests/test_n_body_simulation.py`
-- **`NBodySimulation.__init__`** (L88-L89): FAIL -- WARNING: No tests import or call `__init__`
-- **`NBodySimulation.add_solar_system`** (L91-L96): FAIL -- WARNING: No tests import or call `add_solar_system`
-- **`NBodySimulation.add_pbh`** (L117): FAIL -- WARNING: No tests import or call `add_pbh`
-- **`NBodySimulation.get_particle_state`** (L119-L120): FAIL -- WARNING: No tests import or call `get_particle_state`
-- **`NBodySimulation.apply_analytic_kick`** (L182-L183): FAIL -- WARNING: No tests import or call `apply_analytic_kick`
+- **`NBodySimulation`** (L2): PASS -- 3 test(s) call `NBodySimulation` directly
+  - `tests/test_force_safety.py::test_impulse_points_toward_flyby`
+  - `tests/test_force_safety.py::test_disabled_kick_cannot_mutate_integrator`
+  - `tests/test_primordial_f004_walk.py::test_particle_labels_resolve_in_particle_data`
+- **`NBodySimulation.__init__`** (L4-L7): FAIL -- WARNING: No tests import or call `__init__`
+- **`NBodySimulation.apply_analytic_kick`** (L13): PASS -- 1 test(s) call `apply_analytic_kick` directly
+  - `tests/test_force_safety.py::test_disabled_kick_cannot_mutate_integrator`
 
-**Coverage summary:** 0/6 symbols verified by tests.
+**Coverage summary:** 2/3 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
-- **ruff:** 35 error(s)
-- **mypy:** Found 1 error in 1 file (checked 1 source file)
+- **ruff:** All checks passed
+- **mypy:** Found 2 errors in 2 files (checked 1 source file)
+
+### Class C (Negative Evidence)
+
+**Search methodology:** Ran `git diff --cached` and scanned for regression indicators.
+
+- Test file deletions: **none**
+- Test file modifications: **none**
+- Deleted assertions (`assert` removals in diff): **none found**
+- Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
+
+Historical correction [37b6056](https://github.com/ImmortalDemonGod/PrimordialEncounters/commit/37b6056038569e50e18704b377b5bebc2620da2d) · The earlier clock calibration intentionally removed assert np.isclose(self.sim.G, analytic_G). The old analytic value was incompatible with the physical clock. Both modules now use G_CODE. The current diff removes no assertion.
+
+### Class F (Provenance Evidence)
+
+**Test file chain-of-custody:**
+
+No covering test files found.
+
+**Recent test directory history** (`git log --oneline -5 -- tests/`):
+
+```
+db5ae31 test: specify calibrated impulses and reject combined forcing
+ec0c6bf test: verify both fixed-mask injection orders and duration-cut failure
+cce1b89 test: enumerate all mandatory replay attestations
+6edf7ae test: challenge mismatched replay ledger and amplitude
+fb1fd90 test: separate ledger checks from report execution
+```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | implements the converged plan for the finding per its accept... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
-| 2 | No existing tests were modified or deleted during this chang... | structural | Class C not collected | REVIEW MANUAL REVIEW |
+| 1 | The integrator uses G_CODE and refuses a superposed impulse ... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
+| 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
-**Verdict summary:** 0 verified, 0 unverified, 2 manual review.
+**Verdict summary:** 1 verified, 0 unverified, 1 manual review.
 ---
 
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/6 symbols verified).
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (2/3 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-n_body_simulation.py for the finding
+fix: reject combined kicks before integration or particle mutation

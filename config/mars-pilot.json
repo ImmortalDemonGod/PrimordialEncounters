@@ -1,0 +1,27 @@
+{
+  "files": {
+    "ast1.txt": "6fc7a2c6ff445c40504c2ed1a9aee411a7082409c01d4a20ff0d19fadae01b51",
+    "ast4.txt": "3c93f186085dcd29022333d1172f48b2ef9104a65ede5694b4bbc974b48a6ad3",
+    "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "earth_1962_260806_2126_combined.bpc": "cc87ad1a495cf598800ba403763d350f087ac0b97da9fec603278a3864c6a53e",
+    "earthstns_itrf93_260814.bsp": "007eb0aad5dd022c6d61bdbfb2395680bd1eb31c49a8637d0b0a1cfbea737c6b",
+    "earthstns_itrf93_260814.cmt": "567f9516452b849a58c3ff75fa6cec8a81cc336cb7726238c49fe265f294dff5",
+    "mrorange2006-2013.txt": "180f9358b5a678c66837ebb0ee3fa0e7490dfaa1b805a1eaaec9d2eadd931d30",
+    "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "odyrange2002-2013.txt": "e7ba38c7fb3658d27d0b04a1947e006f1e00a56f36d8cf0b8cad67c00f8f0994",
+    "sb1.json": "e9f3adb896115432fa4c5d28e73f85da929f94cf213883f254bca79b2c31e6cf",
+    "sb4.json": "ad586993d74c4cb25f3429ab7a2b7a52ded86044f1aad21de2dcf7b3212cebe3"
+  },
+  "training_year": 2007,
+  "min_elongation": 15,
+  "max_per_month": 2,
+  "mass_g": 1e+23,
+  "speed_kms": 200,
+  "impact_au": 2,
+  "epoch_utc": "2007-07-01 00:00:00 UTC",
+  "weight_ns": [
+    7,
+    2
+  ],
+  "blind_target_snr": 20
+}
