@@ -1,9 +1,10 @@
 """Validate JPL source bytes and select training passes using metadata alone."""
 
-from datetime import datetime, timedelta
 import hashlib
 import json
 import math
+from datetime import datetime, timedelta
+
 import spiceypy as sp
 
 
@@ -37,16 +38,16 @@ def parse_pass(line, number):
     if not 1e8 < float(us) < 4e9:
         raise ValueError("invalid round trip microseconds")
     corrected = utc - timedelta(microseconds=correction)
-    return dict(
-        mission=mission,
-        tx=tx,
-        rx=rx,
-        original=utc.isoformat(),
-        utc=corrected.isoformat(timespec="microseconds"),
-        us=float(us),
-        tag=correction,
-        line=number,
-    )
+    return {
+        "mission": mission,
+        "tx": tx,
+        "rx": rx,
+        "original": utc.isoformat(),
+        "utc": corrected.isoformat(timespec="microseconds"),
+        "us": float(us),
+        "tag": correction,
+        "line": number,
+    }
 
 
 def inventory(root, cfg):
