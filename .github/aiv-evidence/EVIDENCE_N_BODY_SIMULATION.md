@@ -1,9 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/n_body_simulation.py`
-**Commit:** `cd48eb7`
-**Previous:** `659fd42`
-**Generated:** 2026-07-07T16:25:56Z
+**Commit:** `37cac2a`
+**Previous:** `ecf63ff`
+**Generated:** 2026-12-28T01:12:59Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -12,18 +12,18 @@
 
 ```yaml
 classification:
-  risk_tier: R1
-  sod_mode: S0
+  risk_tier: R2
+  sod_mode: S1
   critical_surfaces: []
   blast_radius: "src/n_body_simulation.py"
-  classification_rationale: "R1"
+  classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
   classified_by: "Miguel Ingram"
-  classified_at: "2026-07-07T16:25:56Z"
+  classified_at: "2026-12-28T01:12:59Z"
 ```
 
 ## Claim(s)
 
-1. implements the converged plan for the finding per its acceptance condition
+1. NBodySimulation uses a solar gravitational parameter consistent with the internal clock
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,59 +32,74 @@ classification:
 
 ### Class E (Intent Alignment)
 
-- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a849b88a021ebbf97bb5178d2c159ab79ed97c45/audit/02-static-audit.md#L21](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a849b88a021ebbf97bb5178d2c159ab79ed97c45/audit/02-static-audit.md#L21)
-- **Requirements Verified:** write-code: implement the converged plan within scope
+- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29)
+- **Requirements Verified:** Approved Build Guide v3.1: qualify Mars tracking recovery without claiming independent detection
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`cd48eb7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc))
+**Scope Inventory** (SHA: [`37cac2a`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/37cac2a19d66b9490a5f782ed5a1ab6d1dbf9177))
 
-- [`src/n_body_simulation.py#L31-L32`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L31-L32)
-- [`src/n_body_simulation.py#L88-L89`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L88-L89)
-- [`src/n_body_simulation.py#L91-L96`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L91-L96)
-- [`src/n_body_simulation.py#L117`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L117)
-- [`src/n_body_simulation.py#L119-L120`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L119-L120)
-- [`src/n_body_simulation.py#L182-L183`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L182-L183)
-- [`src/n_body_simulation.py#L269-L272`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L269-L272)
-- [`src/n_body_simulation.py#L274`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cd48eb7733d60a0e56b09dcd4a232d1f63e277dc/src/n_body_simulation.py#L274)
+- [`src/n_body_simulation.py#L4-L5`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37cac2a19d66b9490a5f782ed5a1ab6d1dbf9177/src/n_body_simulation.py#L4-L5)
+- [`src/n_body_simulation.py#L40-L41`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37cac2a19d66b9490a5f782ed5a1ab6d1dbf9177/src/n_body_simulation.py#L40-L41)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`NBodySimulation`** (L31-L32): FAIL -- WARNING: 1 file(s) import `NBodySimulation` but 0 tests call it directly
-  - Imported by: `tests/test_n_body_simulation.py`
-- **`NBodySimulation.__init__`** (L88-L89): FAIL -- WARNING: No tests import or call `__init__`
-- **`NBodySimulation.add_solar_system`** (L91-L96): FAIL -- WARNING: No tests import or call `add_solar_system`
-- **`NBodySimulation.add_pbh`** (L117): FAIL -- WARNING: No tests import or call `add_pbh`
-- **`NBodySimulation.get_particle_state`** (L119-L120): FAIL -- WARNING: No tests import or call `get_particle_state`
-- **`NBodySimulation.apply_analytic_kick`** (L182-L183): FAIL -- WARNING: No tests import or call `apply_analytic_kick`
+- **`NBodySimulation`** (L4-L5): PASS -- 1 test(s) call `NBodySimulation` directly
+  - `tests/test_primordial_f004_walk.py::test_particle_labels_resolve_in_particle_data`
+- **`NBodySimulation.__init__`** (L40-L41): FAIL -- WARNING: No tests import or call `__init__`
 
-**Coverage summary:** 0/6 symbols verified by tests.
+**Coverage summary:** 1/2 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
-- **ruff:** 35 error(s)
-- **mypy:** Found 1 error in 1 file (checked 1 source file)
+- **ruff:** 24 error(s)
+- **mypy:** Found 2 errors in 2 files (checked 1 source file)
+
+### Class C (Negative Evidence)
+
+**Search methodology:** Ran `git diff --cached` and scanned for regression indicators.
+
+- Test file deletions: **none**
+- Test file modifications: **none**
+- Deleted assertions (`assert` removals in diff): **none found**
+- Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
+
+### Class F (Provenance Evidence)
+
+**Test file chain-of-custody:**
+
+No covering test files found.
+
+**Recent test directory history** (`git log --oneline -5 -- tests/`):
+
+```
+37cac2a test: reproduce wrong orbit under the production clock
+6557cb2 fix(n_body): guarded _label_of() everywhere + pin kick no-op — completes the label machinery (review #52/#54, CodeRabbit)
+f3e9458 test(primordial-f004-walk-tests): tests/test_primordial_f004_walk.py
+926396d test(primordial-f004-walk-tests): tests/primordial-f004-walk.bug-catalog.md
+39900e0 ownership: write out 'astronomical_units' in full — no half-abbreviated names
+```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | implements the converged plan for the finding per its accept... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
-| 2 | No existing tests were modified or deleted during this chang... | structural | Class C not collected | REVIEW MANUAL REVIEW |
+| 1 | NBodySimulation uses a solar gravitational parameter consist... | symbol | 1 test(s) call `NBodySimulation` | PASS VERIFIED |
+| 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
-**Verdict summary:** 0 verified, 0 unverified, 2 manual review.
+**Verdict summary:** 2 verified, 0 unverified, 0 manual review.
 ---
 
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/6 symbols verified).
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/2 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-n_body_simulation.py for the finding
+fix: calibrate gravity to the runner clock

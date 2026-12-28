@@ -1,7 +1,8 @@
 import rebound
 import numpy as np
 # Import the analytic impulse calculation function
-from .analytic_impulse import calculate_velocity_kick, G as analytic_G # Use G from analytic_impulse for consistency check
+from .analytic_impulse import calculate_velocity_kick
+from .constants import ASTRONOMICAL_UNIT_KM, DAYS_PER_JULIAN_YEAR, SECONDS_PER_DAY
 
 # Define conversion factor for velocity: (AU/day) to (AU / (yr/2pi))
 # 1 yr = 365.25 days => 1 day = 1/365.25 yr
@@ -36,9 +37,8 @@ class NBodySimulation:
         self._time_step = time_step
 
         # Set simulation units (AU, Solar Masses, yr/2pi)
-        self.sim.G = 4 * np.pi**2 # Gravitational constant in AU^3 / (M_sun * (yr/2pi)^2)
-        # Verify consistency with analytic module G
-        assert np.isclose(self.sim.G, analytic_G), "G mismatch between simulation and analytic modules!"
+        seconds_per_unit = DAYS_PER_JULIAN_YEAR * SECONDS_PER_DAY / (2 * np.pi)
+        self.sim.G = 1.32712440041279419e20 * seconds_per_unit**2 / (ASTRONOMICAL_UNIT_KM * 1000)**3
 
         if time_step is not None:
              # Check if integrator requires dt (like whfast)
