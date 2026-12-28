@@ -43,7 +43,16 @@ def test_replay_drift(tmp_path):
         for name in ["pilot_ids.csv", "pilot_residuals.csv", "blind_scores.json"]:
             (folder / name).write_text(name)
     sha = digest(other / "blind_scores.json")
-    flags = "passed independent_scores_match nuisance_control_absorbed uniform_three_decimal_us source_hashes_verified challenge_config_selection_verified witness_before_audit correct_rank".split()
+    flags = [
+        "passed",
+        "independent_scores_match",
+        "nuisance_control_absorbed",
+        "uniform_three_decimal_us",
+        "source_hashes_verified",
+        "challenge_config_selection_verified",
+        "witness_before_audit",
+        "correct_rank",
+    ]
     receipt = dict.fromkeys(flags, True)
     receipt.update(score_sha256=sha, amplitude_difference=2.0)
     (other / "verifier.json").write_text(json.dumps(receipt))

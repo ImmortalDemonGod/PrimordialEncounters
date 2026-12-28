@@ -1,9 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_pilot_evidence.py`
-**Commit:** `d24f823`
-**Previous:** `99df4be`
-**Generated:** 2026-12-28T21:59:03Z
+**Commit:** `8380aae`
+**Previous:** `6edf7ae`
+**Generated:** 2026-12-28T21:59:38Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -18,12 +18,12 @@ classification:
   blast_radius: "tests/test_pilot_evidence.py"
   classification_rationale: "Incorrect pilot provenance or scoring could invalidate the full conditional handoff"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T21:59:03Z"
+  classified_at: "2026-12-28T21:59:38Z"
 ```
 
 ## Claim(s)
 
-1. test_replay_drift detects ledger drift and inconsistent QR amplitude
+1. test_replay_drift explicitly enumerates the required independent verification flags
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -37,21 +37,17 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`d24f823`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/d24f823b66f479ac3ddf0ff4d06edcc1325ecefb))
+**Scope Inventory** (SHA: [`8380aae`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/8380aae67ea8485299123c5e9cacaac2e7eff4b7))
 
-- [`tests/test_pilot_evidence.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d24f823b66f479ac3ddf0ff4d06edcc1325ecefb/tests/test_pilot_evidence.py#L4)
-- [`tests/test_pilot_evidence.py#L6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d24f823b66f479ac3ddf0ff4d06edcc1325ecefb/tests/test_pilot_evidence.py#L6)
-- [`tests/test_pilot_evidence.py#L19`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d24f823b66f479ac3ddf0ff4d06edcc1325ecefb/tests/test_pilot_evidence.py#L19)
-- [`tests/test_pilot_evidence.py#L36-L55`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d24f823b66f479ac3ddf0ff4d06edcc1325ecefb/tests/test_pilot_evidence.py#L36-L55)
+- [`tests/test_pilot_evidence.py#L46-L55`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/8380aae67ea8485299123c5e9cacaac2e7eff4b7/tests/test_pilot_evidence.py#L46-L55)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`test_acquire`** (L4): FAIL -- WARNING: No tests import or call `test_acquire`
-- **`test_replay_drift`** (L6): FAIL -- WARNING: No tests import or call `test_replay_drift`
+- **`test_replay_drift`** (L46-L55): FAIL -- WARNING: No tests import or call `test_replay_drift`
 
-**Coverage summary:** 0/2 symbols verified by tests.
+**Coverage summary:** 0/1 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -76,18 +72,18 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+6edf7ae test: challenge mismatched replay ledger and amplitude
 fb1fd90 test: separate ledger checks from report execution
 99df4be test: reject missing replay and inventory drift
 50dbde4 test: catch a single excess-precision duration in either blind copy
 2e9148e test: verify the saved observation report and holdout boundary
-9fe3af6 test: exercise synthetic blind challenges and reject tampering
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | test_replay_drift detects ledger drift and inconsistent QR a... | symbol | 0 tests call `test_replay_drift` | FAIL UNVERIFIED |
+| 1 | test_replay_drift explicitly enumerates the required indepen... | symbol | 0 tests call `test_replay_drift` | FAIL UNVERIFIED |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
 **Verdict summary:** 1 verified, 1 unverified, 0 manual review.
@@ -96,11 +92,11 @@ fb1fd90 test: separate ledger checks from report execution
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/2 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/1 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-test: challenge mismatched replay ledger and amplitude
+test: enumerate all mandatory replay attestations
