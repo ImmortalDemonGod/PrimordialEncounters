@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .pilot_bundle import evaluate, prepare, write
 from .ranging import digest
+from .pilot_evidence import acquire, replay
 
 
 def verify_receipts(run, private):
@@ -40,7 +41,10 @@ def audit(run, private):
         rows = list(csv.DictReader(f))
     maximum = max(abs(float(r["check_m"])) for r in rows)
     ok = ranked and error <= 0.20 and maximum <= 0.01 and 24 <= len(rows) <= 48
+    verification = replay(private, run.parent / "replay", receipt, delta)
     result = {
+        "engineering_complete": ok,
+        "independent_verification_sha256": verification,
         "mode": "conditional",
         "engineering_checks": ok,
         "production_eligible": False,
@@ -71,6 +75,9 @@ def main():
     """Dispatch offline commands with role-specific input contracts."""
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
+    local = subs.add_parser("acquire", help="Inventory a frozen local snapshot")
+    local.add_argument("--inputs", type=Path, required=True)
+    local.add_argument("--config", type=Path, required=True)
     for cmd, names in {
         "prepare-pilot": "config inputs blind private",
         "pilot": "config blind out",
@@ -83,7 +90,9 @@ def main():
                 "--" + name, required=True, type=Path if name != "scope" else str
             )
     args = parser.parse_args()
-    if args.command == "prepare-pilot":
+    if args.command == "acquire":
+        acquire(args.config, args.inputs)
+    elif args.command == "prepare-pilot":
         prepare(args.config, args.inputs, args.private, args.blind)
     elif args.command == "pilot":
         evaluate(args.config, args.blind, args.out)
