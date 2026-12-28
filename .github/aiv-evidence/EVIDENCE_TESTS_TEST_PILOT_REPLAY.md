@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_pilot_replay.py`
-**Commit:** `2f9896c`
-**Generated:** 2026-12-28T01:20:52Z
+**Commit:** `0fce1ae`
+**Previous:** `2e9148e`
+**Generated:** 2026-12-28T21:58:23Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -15,14 +16,14 @@ classification:
   sod_mode: S1
   critical_surfaces: []
   blast_radius: "tests/test_pilot_replay.py"
-  classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
+  classification_rationale: "Incorrect pilot provenance or scoring could invalidate the full conditional handoff"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:20:52Z"
+  classified_at: "2026-12-28T21:58:23Z"
 ```
 
 ## Claim(s)
 
-1. test_real_report verifies real Mars ledger, solver agreement, RMS and plot signature
+1. check_rows verifies site count, selection, solver error and RMS
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -31,23 +32,24 @@ classification:
 
 ### Class E (Intent Alignment)
 
-- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29)
-- **Requirements Verified:** Approved Build Guide v3.1: qualify Mars tracking recovery without claiming independent detection
+- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f7cb5e720becfd767bac19319a749d9b24cc427/BUILD_GUIDE.md](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f7cb5e720becfd767bac19319a749d9b24cc427/BUILD_GUIDE.md)
+- **Requirements Verified:** Approved v3.1 Tasks 1, 2 and 8, conditional pilot inventory and independent replay
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`2f9896c`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2f9896c2e7b32ca2562d6a05c562f001986d1510))
+**Scope Inventory** (SHA: [`0fce1ae`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/0fce1ae4b733b64c819074e4aeb3c9bd896cecb5))
 
-- [`tests/test_pilot_replay.py#L1-L45`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f9896c2e7b32ca2562d6a05c562f001986d1510/tests/test_pilot_replay.py#L1-L45)
+- [`tests/test_pilot_replay.py#L28-L32`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/0fce1ae4b733b64c819074e4aeb3c9bd896cecb5/tests/test_pilot_replay.py#L28-L32)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`test_real_report`** (L1-L45): FAIL -- WARNING: No tests import or call `test_real_report`
-- **`test_reject_drift`** (unknown): FAIL -- WARNING: No tests import or call `test_reject_drift`
+- **`test_real_report`** (L28-L32): FAIL -- WARNING: No tests import or call `test_real_report`
+- **`check_rows`** (unknown): PASS -- 1 test(s) call `check_rows` directly
+  - `tests/test_pilot_replay.py::test_real_report`
 
-**Coverage summary:** 0/2 symbols verified by tests.
+**Coverage summary:** 1/2 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -72,31 +74,31 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+99df4be test: reject missing replay and inventory drift
+50dbde4 test: catch a single excess-precision duration in either blind copy
+2e9148e test: verify the saved observation report and holdout boundary
 9fe3af6 test: exercise synthetic blind challenges and reject tampering
 d0b93f9 style: group clock test dependencies
-2f39bc7 style: group pilot test imports
-6bf1bb3 test: cover tag correction and nuisance absorption
-37cac2a test: reproduce wrong orbit under the production clock
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | test_real_report verifies real Mars ledger, solver agreement... | symbol | 0 tests call `test_real_report` | FAIL UNVERIFIED |
+| 1 | check_rows verifies site count, selection, solver error and ... | symbol | 1 test(s) call `check_rows` | PASS VERIFIED |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
-**Verdict summary:** 1 verified, 1 unverified, 0 manual review.
+**Verdict summary:** 2 verified, 0 unverified, 0 manual review.
 ---
 
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/2 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/2 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-test: verify the saved observation report and holdout boundary
+test: separate ledger checks from report execution

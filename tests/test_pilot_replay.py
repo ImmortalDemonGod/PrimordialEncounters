@@ -25,6 +25,11 @@ def test_real_report(tmp_path):
     assert (out / "pilot.png").read_bytes().startswith(b"\x89PNG")
     with (out / "pilot_residuals.csv").open() as f:
         rows = list(csv.DictReader(f))
+    check_rows(rows, out)
+
+
+def check_rows(rows, out):
+    """Check the station, date and independent timing requirements."""
     assert len({r["rx"] for r in rows}) == 10
     assert all(r["utc"].startswith("2007-") for r in rows)
     assert max(abs(float(r["check_m"])) for r in rows) < 0.01
