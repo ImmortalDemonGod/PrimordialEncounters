@@ -77,6 +77,18 @@ PrimordialEncounters/
 
 ---
 
+## Replay the conditional Mars pilot
+
+Use Python 3.11 and the [offline replication instructions](docs/REPLICATION.md) to prepare the locked environment and the frozen eleven-file external snapshot. The following commands ingest that local snapshot and reproduce the 46-pass report. Choose a fresh report directory.
+
+```bash
+: "${PE:?Set PE to the external run root}"
+python -m src.search_readiness acquire --config config/mars-pilot.json --inputs "$PE/inputs"
+python -m src.pilot_report --config config/mars-pilot.json --inputs "$PE/inputs" --out "$PE/report-new"
+```
+
+The paired pilot uses direct IAS15 gravity. The legacy simulation runner still has the double-force issue in [#29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29). Its output is ineligible for this comparison. The corrected clock preserves the runner interface but changes physical trajectories. Do not mix older outputs with this run. The amplified test establishes local recovery only. Production and scientific sensitivity remain unqualified.
+
 ## Getting started
 
 ```bash
