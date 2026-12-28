@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/pilot_evidence.py`
-**Commit:** `99df4be`
-**Generated:** 2026-12-28T21:57:50Z
+**Commit:** `6edf7ae`
+**Previous:** `2cc530a`
+**Generated:** 2026-12-28T21:59:24Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -17,12 +18,12 @@ classification:
   blast_radius: "src/pilot_evidence.py"
   classification_rationale: "Incorrect pilot provenance or scoring could invalidate the full conditional handoff"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T21:57:50Z"
+  classified_at: "2026-12-28T21:59:24Z"
 ```
 
 ## Claim(s)
 
-1. acquire preserves prior manifests and replay requires identical ledger and independent amplitude
+1. acquire preserves development and sealed counts under literal serialization
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -36,21 +37,19 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`99df4be`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/99df4bee8524c31391719f8808264273cce2c1bd))
+**Scope Inventory** (SHA: [`6edf7ae`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/6edf7ae151057b263093c1efa2ad24552080df60))
 
-- [`src/pilot_evidence.py#L1-L86`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/99df4bee8524c31391719f8808264273cce2c1bd/src/pilot_evidence.py#L1-L86)
+- [`src/pilot_evidence.py#L43`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/6edf7ae151057b263093c1efa2ad24552080df60/src/pilot_evidence.py#L43)
+- [`src/pilot_evidence.py#L47-L52`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/6edf7ae151057b263093c1efa2ad24552080df60/src/pilot_evidence.py#L47-L52)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`development`** (L1-L86): FAIL -- WARNING: No tests import or call `development`
-- **`acquire`** (unknown): PASS -- 1 test(s) call `acquire` directly
+- **`acquire`** (L43): PASS -- 1 test(s) call `acquire` directly
   - `tests/test_pilot_evidence.py::test_acquire`
-- **`replay`** (unknown): PASS -- 1 test(s) call `replay` directly
-  - `tests/test_pilot_evidence.py::test_require_replay`
 
-**Coverage summary:** 2/3 symbols verified by tests.
+**Coverage summary:** 1/1 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -66,6 +65,11 @@ classification:
 - Deleted assertions (`assert` removals in diff): **none found**
 - Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
 
+**Downstream impact analysis (AST):**
+
+- `acquire` is called by:
+  - `src/search_readiness.py::main`
+
 ### Class F (Provenance Evidence)
 
 **Test file chain-of-custody:**
@@ -75,18 +79,18 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+6edf7ae test: challenge mismatched replay ledger and amplitude
+fb1fd90 test: separate ledger checks from report execution
 99df4be test: reject missing replay and inventory drift
 50dbde4 test: catch a single excess-precision duration in either blind copy
 2e9148e test: verify the saved observation report and holdout boundary
-9fe3af6 test: exercise synthetic blind challenges and reject tampering
-d0b93f9 style: group clock test dependencies
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | acquire preserves prior manifests and replay requires identi... | symbol | 2 test(s) call `acquire`, `replay` | PASS VERIFIED |
+| 1 | acquire preserves development and sealed counts under litera... | symbol | 1 test(s) call `acquire` | PASS VERIFIED |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
 **Verdict summary:** 2 verified, 0 unverified, 0 manual review.
@@ -95,11 +99,11 @@ d0b93f9 style: group clock test dependencies
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (2/3 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/1 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-feat: preserve development inventory and verify replay receipts
+refactor: serialize inventory using explicit manifest fields

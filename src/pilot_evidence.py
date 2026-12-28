@@ -40,16 +40,16 @@ def acquire(config, root):
         table(folder / "passes.csv", rows)
         write(
             folder / "inventory.json",
-            dict(counts=counts, inputs=cfg["files"], config=digest(config)),
+            {"counts": counts, "inputs": cfg["files"], "config": digest(config)},
         )
         write(
             folder / "split.json",
-            dict(
-                development=len(rows),
-                sealed=sum(counts.values()) - len(rows),
-                sealed_from=2011,
-                passes_sha256=digest(folder / "passes.csv"),
-            ),
+            {
+                "development": len(rows),
+                "sealed": sum(counts.values()) - len(rows),
+                "sealed_from": 2011,
+                "passes_sha256": digest(folder / "passes.csv"),
+            },
         )
         if dest.exists():
             if any(digest(dest / p.name) != digest(p) for p in folder.iterdir()):
