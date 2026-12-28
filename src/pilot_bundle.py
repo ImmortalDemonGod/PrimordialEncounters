@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 import secrets
 import time
 
@@ -86,6 +87,27 @@ def timings(data, h, x, sigma, out):
     )
 
 
+def check_precision(arms):
+    """Reject either copy if even one duration leaves the DSN nanosecond grid."""
+    for arm in arms:
+        for value in arm:
+            if (
+                not isinstance(value, str)
+                or re.fullmatch(r"[0-9]+[.][0-9]{3}", value) is None
+            ):
+                raise ValueError("unexpected DSN precision")
+    return np.asarray(arms, dtype=float)
+
+
+def encode(arms):
+    """Apply exactly the same rounding and fixed-width fractional digits to both arms."""
+    formatted = [[format(v, ".3f") for v in arm] for arm in arms]
+    rounded = check_precision(formatted)
+    if np.max(np.abs(rounded - np.asarray(arms))) > 0.000501:
+        raise ValueError("excess quantization error")
+    return formatted
+
+
 def prepare(config, root, private, blind):
     """Custodian only. Freeze provenance and write a separate unlabeled challenge."""
     private.mkdir(mode=0o700)
@@ -106,7 +128,7 @@ def prepare(config, root, private, blind):
         "sigma": sigma,
         "template": h.tolist(),
         "computed_s": [r["computed_s"] for r in data],
-        "durations_us": [z.tolist() for z in copies],
+        "durations_us": encode(copies),
     }
     write(blind / "challenge.json", public)
     write(
@@ -117,6 +139,7 @@ def prepare(config, root, private, blind):
             "configuration": digest(config),
             "challenge": digest(blind / "challenge.json"),
             "postfit_snr": norm / sigma,
+            "grid_ns": 1,
         },
     )
 
@@ -130,7 +153,7 @@ def evaluate(config, blind, out):
         raise ValueError("unexpected challenge metadata")
     x = np.array(obj["design"])
     h = np.array(obj["template"])
-    values = np.array(obj["durations_us"])
+    values = check_precision(obj["durations_us"])
     if values.shape != (2, len(h)) or not 24 <= len(h) <= 48:
         raise ValueError("invalid coverage")
     fits = [
@@ -140,6 +163,11 @@ def evaluate(config, blind, out):
     answer = out / "blind_scores.json"
     write(
         answer,
-        {"scores": fits, "challenge": digest(p), "configuration": digest(config)},
+        {
+            "grid_ns": 1,
+            "scores": fits,
+            "challenge": digest(p),
+            "configuration": digest(config),
+        },
     )
     write(out / "commitment.json", {"score_sha256": digest(answer)})

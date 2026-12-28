@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/pilot_bundle.py`
-**Commit:** `2e5f4ac`
-**Generated:** 2026-12-28T01:17:51Z
+**Commit:** `50dbde4`
+**Previous:** `b3fd4fb`
+**Generated:** 2026-12-28T01:27:56Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -17,12 +18,12 @@ classification:
   blast_radius: "src/pilot_bundle.py"
   classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:17:51Z"
+  classified_at: "2026-12-28T01:27:56Z"
 ```
 
 ## Claim(s)
 
-1. evaluate rejects unexpected challenge metadata
+1. check_precision rejects both numeric and excess-precision values regardless of copy order
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,27 +33,32 @@ classification:
 ### Class E (Intent Alignment)
 
 - **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29)
-- **Requirements Verified:** Approved Build Guide v3.1: qualify Mars tracking recovery without claiming independent detection
+- **Requirements Verified:** Approved v3.1 Task 2: reject any side channel that reveals the hidden assignment
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`2e5f4ac`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2e5f4ac1a4253ff471320e506808065a75551157))
+**Scope Inventory** (SHA: [`50dbde4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/50dbde426d795cab9841665949dcbbd80a996b4f))
 
-- [`src/pilot_bundle.py#L1-L145`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2e5f4ac1a4253ff471320e506808065a75551157/src/pilot_bundle.py#L1-L145)
+- [`src/pilot_bundle.py#L5`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/50dbde426d795cab9841665949dcbbd80a996b4f/src/pilot_bundle.py#L5)
+- [`src/pilot_bundle.py#L90-L110`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/50dbde426d795cab9841665949dcbbd80a996b4f/src/pilot_bundle.py#L90-L110)
+- [`src/pilot_bundle.py#L131`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/50dbde426d795cab9841665949dcbbd80a996b4f/src/pilot_bundle.py#L131)
+- [`src/pilot_bundle.py#L142`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/50dbde426d795cab9841665949dcbbd80a996b4f/src/pilot_bundle.py#L142)
+- [`src/pilot_bundle.py#L156`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/50dbde426d795cab9841665949dcbbd80a996b4f/src/pilot_bundle.py#L156)
+- [`src/pilot_bundle.py#L166-L171`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/50dbde426d795cab9841665949dcbbd80a996b4f/src/pilot_bundle.py#L166-L171)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`write`** (L1-L145): FAIL -- WARNING: No tests import or call `write`
-- **`table`** (unknown): FAIL -- WARNING: No tests import or call `table`
-- **`geometry`** (unknown): FAIL -- WARNING: No tests import or call `geometry`
-- **`timings`** (unknown): FAIL -- WARNING: No tests import or call `timings`
-- **`prepare`** (unknown): FAIL -- WARNING: No tests import or call `prepare`
-- **`evaluate`** (unknown): PASS -- 1 test(s) call `evaluate` directly
+- **`check_precision`** (L5): PASS -- 1 test(s) call `check_precision` directly
+  - `tests/test_search_readiness.py::test_no_precision_channel`
+- **`encode`** (L90-L110): PASS -- 1 test(s) call `encode` directly
+  - `tests/test_search_readiness.py::test_no_precision_channel`
+- **`prepare`** (L131): FAIL -- WARNING: No tests import or call `prepare`
+- **`evaluate`** (L142): PASS -- 1 test(s) call `evaluate` directly
   - `tests/test_search_readiness.py::test_anonymous_pair`
 
-**Coverage summary:** 1/6 symbols verified by tests.
+**Coverage summary:** 3/4 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -70,8 +76,6 @@ classification:
 
 **Downstream impact analysis (AST):**
 
-- `write` is called by:
-  - `src/search_readiness.py::audit`
 - `prepare` is called by:
   - `src/search_readiness.py::main`
 - `evaluate` is called by:
@@ -86,18 +90,18 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+50dbde4 test: catch a single excess-precision duration in either blind copy
+2e9148e test: verify the saved observation report and holdout boundary
 9fe3af6 test: exercise synthetic blind challenges and reject tampering
 d0b93f9 style: group clock test dependencies
 2f39bc7 style: group pilot test imports
-6bf1bb3 test: cover tag correction and nuisance absorption
-37cac2a test: reproduce wrong orbit under the production clock
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | evaluate rejects unexpected challenge metadata | symbol | 1 test(s) call `evaluate` | PASS VERIFIED |
+| 1 | check_precision rejects both numeric and excess-precision va... | symbol | 1 test(s) call `check_precision` | PASS VERIFIED |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
 **Verdict summary:** 2 verified, 0 unverified, 0 manual review.
@@ -106,11 +110,11 @@ d0b93f9 style: group clock test dependencies
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/6 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (3/4 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-feat: isolate the pilot challenge and record the score digest
+fix: preserve the DSN nanosecond grid in both blinded arms
