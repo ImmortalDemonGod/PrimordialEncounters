@@ -1,3 +1,7 @@
+"""Keep analysis utilities usable while legacy ensemble execution is suspended."""
+
+from functools import wraps
+
 import numpy as np
 import multiprocessing
 import os
@@ -22,6 +26,15 @@ except ImportError:
 DEFAULT_OUTPUT_DIR = "results/ensemble_run_{timestamp}"
 DEFAULT_CHECKPOINT_INTERVAL = 10 # Save progress every N members
 
+def _suspend_combined_force(function):
+    """Disable both public launch paths before any sampling, workers or output."""
+    @wraps(function)
+    def refused(*args, **kwargs):
+        raise RuntimeError(n_body_simulation.LEGACY_ERROR)
+    return refused
+
+
+@_suspend_combined_force
 def run_ensemble_member(args):
     """
     Worker function to run one member of the simulation ensemble.
@@ -141,6 +154,7 @@ def run_ensemble_member(args):
     return summary
 
 
+@_suspend_combined_force
 def run_ensemble(
     num_members,
     initial_cond,
@@ -152,7 +166,7 @@ def run_ensemble(
     checkpoint_interval=DEFAULT_CHECKPOINT_INTERVAL
     ):
     """
-    Runs a parallel ensemble of N-body simulations.
+    Reject nonempty ensembles before creating workers, checkpoints or outputs.
 
     Args:
         num_members (int): Number of ensemble members to run.
@@ -412,119 +426,6 @@ def calculate_detection_rates(ensemble_results, detection_threshold_au, target_p
     return results # Only one return statement needed
 
 
-if __name__ == '__main__':
-    print("Ensemble Runner Module - Example Usage")
-
-    # --- Dummy Initial Conditions (Fixed for all runs) ---
-    # Using the simple circular orbits from simulation_runner example
-    masses_example = np.array([1.0, 1e-6, 1e-5]) # M_sun (Sun, Body1, Body2)
-    positions_example = np.array([[0,0,0], [1,0,0], [0,5,0]]) # AU
-    G_sim = 4 * np.pi**2
-    v1 = np.sqrt(G_sim * masses_example[0] / 1.0)
-    v2 = np.sqrt(G_sim * masses_example[0] / 5.0)
-    velocities_rebound_example = np.array([[0,0,0], [0, v1, 0], [-v2, 0, 0]]) # AU / (yr/2pi)
-    velocities_au_day_example = velocities_rebound_example / n_body_simulation.VELOCITY_DAY_TO_REBOUND
-
-    initial_conditions = {
-        'positions_au': positions_example,
-        'velocities_au_day': velocities_au_day_example,
-        'masses_msun': masses_example
-    }
-
-    # --- Simulation Settings (Fixed for all runs) ---
-    simulation_settings = {
-        't_start_years': 0.0,
-        't_end_years': 0.5, # Shorter duration for ensemble example
-        'dt_years': 0.005,
-        'integrator': 'ias15'
-    }
-
-    # --- Analysis Settings ---
-    analysis_settings = {
-        'particle_indices': [1, 2] # Analyze only Body1 and Body2
-    }
-
-    # --- Sampling Configuration ---
-    sampling_config = {
-        'mass_params': {'log_min': -11, 'log_max': -9},
-        'b_params': {'b_max': 200.0},
-        'vel_params': {'sigma_v_km_s': 250.0},
-        'time_params': {'t_min': 0.1, 't_max': 0.4} # Ensure encounter within sim time
-    }
-
-    # --- Run Ensemble ---
-    num_ensemble_members = 10 # Small number for example
-    num_parallel_workers = min(4, multiprocessing.cpu_count()) # Limit workers for example
-
-    print(f"\nRunning ensemble with {num_ensemble_members} members...")
-    ensemble_results = run_ensemble(
-        num_members=num_ensemble_members,
-        initial_cond=initial_conditions,
-        sim_settings=simulation_settings,
-        analysis_settings=analysis_settings,
-        sampling_config=sampling_config,
-        num_workers=num_parallel_workers,
-        checkpoint_interval=5 # Checkpoint more frequently for example
-    )
-
-    # --- Process Results ---
-    print("\n--- Ensemble Summary ---")
-    completed_count = sum(1 for r in ensemble_results if r.get('status') == 'completed')
-    failed_count = num_ensemble_members - completed_count
-    print(f"Total members attempted: {num_ensemble_members}")
-    print(f"Successfully completed: {completed_count}")
-    print(f"Failed: {failed_count}")
-
-    # Example: Print stats for the first completed run
-    first_completed = next((r for r in ensemble_results if r.get('status') == 'completed'), None)
-    if first_completed:
-        print("\nExample stats from first completed run (Member {}):".format(first_completed['member_id']))
-        stats = first_completed.get('stats')
-        if stats:
-            for key, value_list in stats.items():
-                # Value is list of lists (particles, dimensions)
-                print(f"  {key}:")
-                for particle_idx, p_stats in enumerate(value_list):
-                     stat_str = np.array2string(np.array(p_stats), precision=3, floatmode='fixed', sign=' ')
-                     # Map particle_idx back to original index if needed (using analysis_settings['particle_indices'])
-                     original_idx = analysis_settings.get('particle_indices', list(range(len(p_stats))))[particle_idx]
-                     print(f"    Particle {original_idx}: {stat_str}")
-        else:
-            print("  No stats found in summary.")
-
-    # --- Detection Rate Analysis ---
-    detection_threshold = 1e-5 # Example threshold: 1e-5 AU peak position residual
-    # Target particle index within the *analyzed* set.
-    # analysis_settings['particle_indices'] was [1, 2].
-    # If we want to check detection for original particle 1 (Body1), its index in the analyzed set is 0.
-    # If we want to check detection for original particle 2 (Body2), its index is 1.
-    target_idx_in_analyzed = 0 # Corresponds to original particle 1 (Body1)
-
-    print(f"\n--- Detection Rate Analysis (Threshold: {detection_threshold:.2e} AU for particle index {target_idx_in_analyzed} in analyzed set) ---")
-
-    # Define mass bins (logarithmic)
-    log_mass_min = sampling_config.get('mass_params', {}).get('log_min', -12)
-    log_mass_max = sampling_config.get('mass_params', {}).get('log_max', -6)
-    num_mass_bins = 5
-    mass_bin_edges = np.logspace(log_mass_min, log_mass_max, num_mass_bins + 1)
-
-    detection_stats = calculate_detection_rates(
-        ensemble_results,
-        detection_threshold_au=detection_threshold,
-        target_particle_idx=target_idx_in_analyzed,
-        mass_bins=mass_bin_edges
-    )
-
-    print(f"Total Completed Runs Analyzed: {detection_stats['total_completed']}")
-    print(f"Total Detections: {detection_stats['total_detected']}")
-    print(f"Overall Detection Rate: {detection_stats['overall_rate']:.4f}")
-
-    if 'binned_rates' in detection_stats:
-        print("\nDetection Rates by PBH Mass Bin:")
-        binned = detection_stats['binned_rates']
-        print("  Bin Edges (M_sun) | Bin Center (M_sun) | Total | Detected | Rate")
-        print("--------------------|--------------------|-------|----------|------")
-        for i in range(len(binned['rates'])):
-            print(f"  {binned['bin_edges'][i]:<9.2e}-{binned['bin_edges'][i+1]:<9.2e}| {binned['bin_centers'][i]:<18.2e} | {binned['counts_total'][i]:<5} | {binned['counts_detected'][i]:<8} | {binned['rates'][i]:.4f}")
-
-    print("\nEnsemble Runner Module - Example Finished.")
+if __name__ == "__main__":
+    # Demonstrate the same baseline without launching any ensemble members.
+    simulation_runner.baseline_example()
