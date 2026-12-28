@@ -1,9 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `docs/REPLICATION.md`
-**Commit:** `fa20976`
-**Previous:** `5bacc22`
-**Generated:** 2026-12-28T21:58:53Z
+**Commit:** `71fb918`
+**Previous:** `d24f823`
+**Generated:** 2026-12-28T23:26:06Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -16,14 +16,14 @@ classification:
   sod_mode: S1
   critical_surfaces: []
   blast_radius: "docs/REPLICATION.md"
-  classification_rationale: "Incorrect pilot provenance or scoring could invalidate the full conditional handoff"
+  classification_rationale: "Wrong force or replay semantics can invalidate a conditional measurement"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T21:58:53Z"
+  classified_at: "2026-12-28T23:26:06Z"
 ```
 
 ## Claim(s)
 
-1. Replication instructions require a separate score, ledgers and independent QR checks
+1. The documented shell passes PE to child processes and explicitly separates the verifier and scorer
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,15 +32,20 @@ classification:
 
 ### Class E (Intent Alignment)
 
-- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f7cb5e720becfd767bac19319a749d9b24cc427/BUILD_GUIDE.md](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f7cb5e720becfd767bac19319a749d9b24cc427/BUILD_GUIDE.md)
-- **Requirements Verified:** Approved v3.1 Tasks 1, 2 and 8, conditional pilot inventory and independent replay
+- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900](https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900)
+- **Requirements Verified:** Build Guide v3.1 Tasks 2 and 8, verified calibration and conditional replay corrections
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`fa20976`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/fa2097689e182e05cf900a255b906939c08a5e56))
+**Scope Inventory** (SHA: [`71fb918`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/71fb918858de1d6e4f9b5f5220441717fea535e5))
 
-- [`docs/REPLICATION.md#L27`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/fa2097689e182e05cf900a255b906939c08a5e56/docs/REPLICATION.md#L27)
-- [`docs/REPLICATION.md#L38-L48`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/fa2097689e182e05cf900a255b906939c08a5e56/docs/REPLICATION.md#L38-L48)
+- [`docs/REPLICATION.md#L3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L3)
+- [`docs/REPLICATION.md#L7-L8`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L7-L8)
+- [`docs/REPLICATION.md#L13-L14`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L13-L14)
+- [`docs/REPLICATION.md#L23-L24`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L23-L24)
+- [`docs/REPLICATION.md#L33`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L33)
+- [`docs/REPLICATION.md#L42`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L42)
+- [`docs/REPLICATION.md#L50`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L50)
 
 ### Class A (Execution Evidence)
 
@@ -70,18 +75,18 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
-fb1fd90 test: separate ledger checks from report execution
-99df4be test: reject missing replay and inventory drift
-50dbde4 test: catch a single excess-precision duration in either blind copy
-2e9148e test: verify the saved observation report and holdout boundary
-9fe3af6 test: exercise synthetic blind challenges and reject tampering
+a7892a3 test: require sampler keys and refusal before insertion on both body counts
+db5ae31 test: specify calibrated impulses and reject combined forcing
+ec0c6bf test: verify both fixed-mask injection orders and duration-cut failure
+cce1b89 test: enumerate all mandatory replay attestations
+6edf7ae test: challenge mismatched replay ledger and amplitude
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | Replication instructions require a separate score, ledgers a... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
+| 1 | The documented shell passes PE to child processes and explic... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
 **Verdict summary:** 1 verified, 0 unverified, 1 manual review.
@@ -97,4 +102,4 @@ Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/ty
 
 ## Summary
 
-docs: specify offline intake and independent evidence contract
+docs: export PE and separate archive inventory from isolated replay
