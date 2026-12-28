@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 from .pilot_bundle import evaluate, prepare, write
-from .ranging import digest
 from .pilot_evidence import acquire, replay
+from .ranging import digest
 
 
 def verify_receipts(run, private):

@@ -1,9 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/search_readiness.py`
-**Commit:** `2cc530a`
-**Previous:** `43c238f`
-**Generated:** 2026-12-28T21:58:04Z
+**Commit:** `d3c61f7`
+**Previous:** `0fce1ae`
+**Generated:** 2026-12-28T21:59:31Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -18,12 +18,12 @@ classification:
   blast_radius: "src/search_readiness.py"
   classification_rationale: "Incorrect pilot provenance or scoring could invalidate the full conditional handoff"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T21:58:04Z"
+  classified_at: "2026-12-28T21:59:31Z"
 ```
 
 ## Claim(s)
 
-1. main dispatches acquire and audit requires separate matching replay evidence before writing readiness
+1. main keeps the acquire and audit dispatch after import ordering
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -37,24 +37,17 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`2cc530a`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2cc530ae57ab14528ca6d128477fd62b11804901))
+**Scope Inventory** (SHA: [`d3c61f7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/d3c61f7814165de8e4bcd1a8fcb5cc8342590298))
 
-- [`src/search_readiness.py#L10`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2cc530ae57ab14528ca6d128477fd62b11804901/src/search_readiness.py#L10)
-- [`src/search_readiness.py#L44`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2cc530ae57ab14528ca6d128477fd62b11804901/src/search_readiness.py#L44)
-- [`src/search_readiness.py#L46-L47`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2cc530ae57ab14528ca6d128477fd62b11804901/src/search_readiness.py#L46-L47)
-- [`src/search_readiness.py#L78-L80`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2cc530ae57ab14528ca6d128477fd62b11804901/src/search_readiness.py#L78-L80)
-- [`src/search_readiness.py#L93-L95`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2cc530ae57ab14528ca6d128477fd62b11804901/src/search_readiness.py#L93-L95)
+- [`src/search_readiness.py#L10`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d3c61f7814165de8e4bcd1a8fcb5cc8342590298/src/search_readiness.py#L10)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`audit`** (L10): PASS -- 1 test(s) call `audit` directly
-  - `tests/test_search_readiness.py::test_anonymous_pair`
-- **`main`** (L44): PASS -- 1 test(s) call `main` directly
-  - `tests/test_search_readiness.py::test_anonymous_pair`
+- **`<module>`** (L10): FAIL -- WARNING: No tests import or call `<module>`
 
-**Coverage summary:** 2/2 symbols verified by tests.
+**Coverage summary:** 0/1 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -79,31 +72,31 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+6edf7ae test: challenge mismatched replay ledger and amplitude
+fb1fd90 test: separate ledger checks from report execution
 99df4be test: reject missing replay and inventory drift
 50dbde4 test: catch a single excess-precision duration in either blind copy
 2e9148e test: verify the saved observation report and holdout boundary
-9fe3af6 test: exercise synthetic blind challenges and reject tampering
-d0b93f9 style: group clock test dependencies
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | main dispatches acquire and audit requires separate matching... | symbol | 2 test(s) call `audit`, `main` | PASS VERIFIED |
+| 1 | main keeps the acquire and audit dispatch after import order... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
-**Verdict summary:** 2 verified, 0 unverified, 0 manual review.
+**Verdict summary:** 1 verified, 0 unverified, 1 manual review.
 ---
 
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (2/2 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (0/1 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-fix: gate conditional audit on independent replay and expose local acquisition
+style: normalize imports for the conditional command
