@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/analytic_impulse.py`
-**Commit:** `c8ca3e6`
+**Commit:** `2d812a2237b1bf6dc889873404d92c9d44fe536d`
+**Baseline:** `c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6`
 **Generated:** 2026-12-28T23:23:59Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,14 +37,14 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`c8ca3e6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6))
+**Scope Inventory** (SHA: [`2d812a2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2d812a2237b1bf6dc889873404d92c9d44fe536d))
 
-- [`src/analytic_impulse.py#L3-L9`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/analytic_impulse.py#L3-L9)
-- [`src/analytic_impulse.py#L69-L70`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/analytic_impulse.py#L69-L70)
-- [`src/analytic_impulse.py#L108-L109`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/analytic_impulse.py#L108-L109)
-- [`src/analytic_impulse.py#L115`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/analytic_impulse.py#L115)
-- [`src/analytic_impulse.py#L154`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/analytic_impulse.py#L154)
-- [`src/analytic_impulse.py#L161`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/analytic_impulse.py#L161)
+- [`src/analytic_impulse.py#L3-L9`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/analytic_impulse.py#L3-L9)
+- [`src/analytic_impulse.py#L69-L70`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/analytic_impulse.py#L69-L70)
+- [`src/analytic_impulse.py#L108-L109`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/analytic_impulse.py#L108-L109)
+- [`src/analytic_impulse.py#L115`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/analytic_impulse.py#L115)
+- [`src/analytic_impulse.py#L154`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/analytic_impulse.py#L154)
+- [`src/analytic_impulse.py#L161`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/analytic_impulse.py#L161)
 
 ### Class A (Execution Evidence)
 

@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `docs/REPLICATION.md`
-**Commit:** `71fb918`
+**Commit:** `e373e017de2484a5c680b8dc53c255d9bdf7a762`
+**Baseline:** `71fb918858de1d6e4f9b5f5220441717fea535e5`
 **Previous:** `d24f823`
 **Generated:** 2026-12-28T23:26:06Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,15 +38,15 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`71fb918`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/71fb918858de1d6e4f9b5f5220441717fea535e5))
+**Scope Inventory** (SHA: [`e373e01`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/e373e017de2484a5c680b8dc53c255d9bdf7a762))
 
-- [`docs/REPLICATION.md#L3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L3)
-- [`docs/REPLICATION.md#L7-L8`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L7-L8)
-- [`docs/REPLICATION.md#L13-L14`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L13-L14)
-- [`docs/REPLICATION.md#L23-L24`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L23-L24)
-- [`docs/REPLICATION.md#L33`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L33)
-- [`docs/REPLICATION.md#L42`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L42)
-- [`docs/REPLICATION.md#L50`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/docs/REPLICATION.md#L50)
+- [`docs/REPLICATION.md#L3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/docs/REPLICATION.md#L3)
+- [`docs/REPLICATION.md#L7-L8`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/docs/REPLICATION.md#L7-L8)
+- [`docs/REPLICATION.md#L13-L14`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/docs/REPLICATION.md#L13-L14)
+- [`docs/REPLICATION.md#L23-L24`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/docs/REPLICATION.md#L23-L24)
+- [`docs/REPLICATION.md#L33`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/docs/REPLICATION.md#L33)
+- [`docs/REPLICATION.md#L42`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/docs/REPLICATION.md#L42)
+- [`docs/REPLICATION.md#L50`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/docs/REPLICATION.md#L50)
 
 ### Class A (Execution Evidence)
 

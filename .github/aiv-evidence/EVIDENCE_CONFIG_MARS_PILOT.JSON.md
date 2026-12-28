@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `config/mars-pilot.json`
-**Commit:** `e9fadd6`
+**Commit:** `70a8401e6307a4a7945bba494550433841cce9af`
+**Baseline:** `e9fadd66d9fc2e8d214f7452867a1093f3a8f442`
 **Generated:** 2026-12-28T01:14:52Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,9 +37,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`e9fadd6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/e9fadd66d9fc2e8d214f7452867a1093f3a8f442))
+**Scope Inventory** (SHA: [`70a8401`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/70a8401e6307a4a7945bba494550433841cce9af))
 
-- [`config/mars-pilot.json#L1-L27`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e9fadd66d9fc2e8d214f7452867a1093f3a8f442/config/mars-pilot.json#L1-L27)
+- [`config/mars-pilot.json#L1-L27`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/70a8401e6307a4a7945bba494550433841cce9af/config/mars-pilot.json#L1-L27)
 
 ### Class A (Execution Evidence)
 

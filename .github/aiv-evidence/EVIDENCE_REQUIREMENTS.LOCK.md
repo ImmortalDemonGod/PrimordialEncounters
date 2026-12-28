@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `requirements.lock`
-**Commit:** `37b6056`
+**Commit:** `e9fadd66d9fc2e8d214f7452867a1093f3a8f442`
+**Baseline:** `37b6056038569e50e18704b377b5bebc2620da2d`
 **Generated:** 2026-12-28T01:13:44Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,9 +37,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`37b6056`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/37b6056038569e50e18704b377b5bebc2620da2d))
+**Scope Inventory** (SHA: [`e9fadd6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/e9fadd66d9fc2e8d214f7452867a1093f3a8f442))
 
-- [`requirements.lock#L1-L24`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/37b6056038569e50e18704b377b5bebc2620da2d/requirements.lock#L1-L24)
+- [`requirements.lock#L1-L24`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e9fadd66d9fc2e8d214f7452867a1093f3a8f442/requirements.lock#L1-L24)
 
 ### Class A (Execution Evidence)
 

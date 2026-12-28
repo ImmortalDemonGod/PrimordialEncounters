@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_primordial_f004_walk.py`
-**Commit:** `af59304`
+**Commit:** `a7892a38170866f3708bde106c8e279a606495cd`
+**Baseline:** `af59304fd33ea679768a18c5c8cc4dcae1bf00af`
 **Previous:** `80a3a8f`
 **Generated:** 2026-12-28T23:25:00Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -24,7 +25,7 @@ classification:
 ## Claim(s)
 
 1. Three and four body requests with actual sampler keys must raise before insertion or impulse
-2. No existing tests were modified or deleted during this change.
+2. Existing test file modified, retained in tree.
 
 ---
 
@@ -37,15 +38,15 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`af59304`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/af59304fd33ea679768a18c5c8cc4dcae1bf00af))
+**Scope Inventory** (SHA: [`a7892a3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/a7892a38170866f3708bde106c8e279a606495cd))
 
-- [`tests/test_primordial_f004_walk.py#L1`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/tests/test_primordial_f004_walk.py#L1)
-- [`tests/test_primordial_f004_walk.py#L6-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/tests/test_primordial_f004_walk.py#L6-L7)
-- [`tests/test_primordial_f004_walk.py#L10-L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/tests/test_primordial_f004_walk.py#L10-L13)
-- [`tests/test_primordial_f004_walk.py#L15-L41`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/tests/test_primordial_f004_walk.py#L15-L41)
-- [`tests/test_primordial_f004_walk.py#L53-L59`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/tests/test_primordial_f004_walk.py#L53-L59)
-- [`tests/test_primordial_f004_walk.py#L62`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/tests/test_primordial_f004_walk.py#L62)
-- [`tests/test_primordial_f004_walk.py#L67`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/tests/test_primordial_f004_walk.py#L67)
+- [`tests/test_primordial_f004_walk.py#L1`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/tests/test_primordial_f004_walk.py#L1)
+- [`tests/test_primordial_f004_walk.py#L6-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/tests/test_primordial_f004_walk.py#L6-L7)
+- [`tests/test_primordial_f004_walk.py#L10-L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/tests/test_primordial_f004_walk.py#L10-L13)
+- [`tests/test_primordial_f004_walk.py#L15-L41`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/tests/test_primordial_f004_walk.py#L15-L41)
+- [`tests/test_primordial_f004_walk.py#L53-L59`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/tests/test_primordial_f004_walk.py#L53-L59)
+- [`tests/test_primordial_f004_walk.py#L62`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/tests/test_primordial_f004_walk.py#L62)
+- [`tests/test_primordial_f004_walk.py#L67`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/tests/test_primordial_f004_walk.py#L67)
 
 ### Class A (Execution Evidence)
 
@@ -66,8 +67,8 @@ classification:
 **Search methodology:** Ran `git diff --cached` and scanned for regression indicators.
 
 - Test file deletions: **none**
-- Test file modifications: **none**
-- Deleted assertions (`assert` removals in diff): **none found**
+- Test file modifications: `tests/test_primordial_f004_walk.py`
+- Deleted assertions (`assert` removals in diff): **7**. One label assertion reformatted. Six expectations of successful combined forcing or a silent no-op replaced by explicit refusal checks.
 - Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
 
 ### Class F (Provenance Evidence)
@@ -91,7 +92,7 @@ fb1fd90 test: separate ledger checks from report execution
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
 | 1 | Three and four body requests with actual sampler keys must r... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
-| 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
+| 2 | Existing test file modified, retained in tree. | structural | Class C: test edit inspected | PASS VERIFIED |
 
 **Verdict summary:** 1 verified, 0 unverified, 1 manual review.
 ---

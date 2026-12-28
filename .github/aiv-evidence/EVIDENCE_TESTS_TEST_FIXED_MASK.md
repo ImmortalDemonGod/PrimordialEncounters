@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_fixed_mask.py`
-**Commit:** `cce1b89`
+**Commit:** `ec0c6bfcdbfabce97416e1c2c989a98f6b83cb52`
+**Baseline:** `cce1b8902a7afe10c10a77e6d6766d70aeb3c386`
 **Generated:** 2026-12-28T22:00:12Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,9 +37,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`cce1b89`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/cce1b8902a7afe10c10a77e6d6766d70aeb3c386))
+**Scope Inventory** (SHA: [`ec0c6bf`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/ec0c6bfcdbfabce97416e1c2c989a98f6b83cb52))
 
-- [`tests/test_fixed_mask.py#L1-L67`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cce1b8902a7afe10c10a77e6d6766d70aeb3c386/tests/test_fixed_mask.py#L1-L67)
+- [`tests/test_fixed_mask.py#L1-L67`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/ec0c6bfcdbfabce97416e1c2c989a98f6b83cb52/tests/test_fixed_mask.py#L1-L67)
 
 ### Class A (Execution Evidence)
 

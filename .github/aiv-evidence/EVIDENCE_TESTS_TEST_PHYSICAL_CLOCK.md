@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_physical_clock.py`
-**Commit:** `2f39bc7`
+**Commit:** `d0b93f910f7c6cf8c747892ace5de555033d61a9`
+**Baseline:** `2f39bc765734f6b22f4b05bfed6d5e6df3382637`
 **Previous:** `37cac2a`
 **Generated:** 2026-12-28T01:17:19Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -24,7 +25,7 @@ classification:
 ## Claim(s)
 
 1. test_circular_orbit pins quarter-period position and speed
-2. No existing tests were modified or deleted during this change.
+2. Existing test file modified, retained in tree.
 
 ---
 
@@ -37,9 +38,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`2f39bc7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2f39bc765734f6b22f4b05bfed6d5e6df3382637))
+**Scope Inventory** (SHA: [`d0b93f9`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/d0b93f910f7c6cf8c747892ace5de555033d61a9))
 
-- [`tests/test_physical_clock.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f39bc765734f6b22f4b05bfed6d5e6df3382637/tests/test_physical_clock.py#L4)
+- [`tests/test_physical_clock.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d0b93f910f7c6cf8c747892ace5de555033d61a9/tests/test_physical_clock.py#L4)
 
 ### Class A (Execution Evidence)
 
@@ -59,7 +60,7 @@ classification:
 **Search methodology:** Ran `git diff --cached` and scanned for regression indicators.
 
 - Test file deletions: **none**
-- Test file modifications: **none**
+- Test file modifications: `tests/test_physical_clock.py`
 - Deleted assertions (`assert` removals in diff): **none found**
 - Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
 
@@ -84,7 +85,7 @@ f3e9458 test(primordial-f004-walk-tests): tests/test_primordial_f004_walk.py
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
 | 1 | test_circular_orbit pins quarter-period position and speed | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
-| 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
+| 2 | Existing test file modified, retained in tree. | structural | Class C: test edit inspected | PASS VERIFIED |
 
 **Verdict summary:** 1 verified, 0 unverified, 1 manual review.
 ---

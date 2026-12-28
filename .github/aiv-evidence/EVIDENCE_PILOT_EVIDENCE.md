@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/pilot_evidence.py`
-**Commit:** `6edf7ae`
+**Commit:** `d3c61f7814165de8e4bcd1a8fcb5cc8342590298`
+**Baseline:** `6edf7ae151057b263093c1efa2ad24552080df60`
 **Previous:** `2cc530a`
 **Generated:** 2026-12-28T21:59:24Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,10 +38,10 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`6edf7ae`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/6edf7ae151057b263093c1efa2ad24552080df60))
+**Scope Inventory** (SHA: [`d3c61f7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/d3c61f7814165de8e4bcd1a8fcb5cc8342590298))
 
-- [`src/pilot_evidence.py#L43`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/6edf7ae151057b263093c1efa2ad24552080df60/src/pilot_evidence.py#L43)
-- [`src/pilot_evidence.py#L47-L52`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/6edf7ae151057b263093c1efa2ad24552080df60/src/pilot_evidence.py#L47-L52)
+- [`src/pilot_evidence.py#L43`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d3c61f7814165de8e4bcd1a8fcb5cc8342590298/src/pilot_evidence.py#L43)
+- [`src/pilot_evidence.py#L47-L52`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/d3c61f7814165de8e4bcd1a8fcb5cc8342590298/src/pilot_evidence.py#L47-L52)
 
 ### Class A (Execution Evidence)
 

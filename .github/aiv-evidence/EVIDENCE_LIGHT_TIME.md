@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/light_time.py`
-**Commit:** `1db6e4c`
+**Commit:** `0d2d1b302727de0a2edf161328fa488268ac4f8a`
+**Baseline:** `1db6e4c5967361a5d2678ad81bab0761d869dcdd`
 **Generated:** 2026-12-28T01:15:14Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,9 +37,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`1db6e4c`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/1db6e4c5967361a5d2678ad81bab0761d869dcdd))
+**Scope Inventory** (SHA: [`0d2d1b3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/0d2d1b302727de0a2edf161328fa488268ac4f8a))
 
-- [`src/light_time.py#L1-L97`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/1db6e4c5967361a5d2678ad81bab0761d869dcdd/src/light_time.py#L1-L97)
+- [`src/light_time.py#L1-L97`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/0d2d1b302727de0a2edf161328fa488268ac4f8a/src/light_time.py#L1-L97)
 
 ### Class A (Execution Evidence)
 

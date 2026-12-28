@@ -30,7 +30,7 @@ classification:
 2. Existing checks retained, report helper extracted and negative cases added.
 3. acquire preserves development and sealed counts under literal serialization
 4. main keeps the acquire and audit dispatch after import ordering
-5. check_rows verifies site count, selection, solver error and RMS
+5. check_rows verifies ten sites, 2007 dates, solver error and RMS
 6. README documents offline ingestion, report invocation and legacy runner exclusion
 7. Replication instructions require a separate score, ledgers and independent QR checks
 8. Both injection orders preserve selected rows, encoded arms and fitted scores for a duration-independent mask. A duration cut changes membership.

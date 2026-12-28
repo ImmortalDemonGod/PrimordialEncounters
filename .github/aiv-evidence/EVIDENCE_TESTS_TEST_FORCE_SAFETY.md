@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_force_safety.py`
-**Commit:** `478e921`
+**Commit:** `db5ae31cab576c9c4752bd9852ccf1a557b8c786`
+**Baseline:** `478e921b6bc9d91d229fa55f8be388f353869533`
 **Generated:** 2026-12-28T23:23:31Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,9 +37,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`478e921`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/478e921b6bc9d91d229fa55f8be388f353869533))
+**Scope Inventory** (SHA: [`db5ae31`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/db5ae31cab576c9c4752bd9852ccf1a557b8c786))
 
-- [`tests/test_force_safety.py#L1-L86`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/478e921b6bc9d91d229fa55f8be388f353869533/tests/test_force_safety.py#L1-L86)
+- [`tests/test_force_safety.py#L1-L86`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/db5ae31cab576c9c4752bd9852ccf1a557b8c786/tests/test_force_safety.py#L1-L86)
 
 ### Class A (Execution Evidence)
 

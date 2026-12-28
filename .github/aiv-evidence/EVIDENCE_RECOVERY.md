@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/recovery.py`
-**Commit:** `31c899c`
+**Commit:** `5cda733b397b238d96fa25f8e67340c2bf09c2d1`
+**Baseline:** `31c899c58466c904c2a3e441a72eefdc44ef1a03`
 **Previous:** `55d158a`
 **Generated:** 2026-12-28T01:16:59Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,9 +38,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`31c899c`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/31c899c58466c904c2a3e441a72eefdc44ef1a03))
+**Scope Inventory** (SHA: [`5cda733`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/5cda733b397b238d96fa25f8e67340c2bf09c2d1))
 
-- [`src/recovery.py#L38-L48`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/31c899c58466c904c2a3e441a72eefdc44ef1a03/src/recovery.py#L38-L48)
+- [`src/recovery.py#L38-L48`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/5cda733b397b238d96fa25f8e67340c2bf09c2d1/src/recovery.py#L38-L48)
 
 ### Class A (Execution Evidence)
 

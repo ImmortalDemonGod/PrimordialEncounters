@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_pilot_evidence.py`
-**Commit:** `8380aae`
+**Commit:** `cce1b8902a7afe10c10a77e6d6766d70aeb3c386`
+**Baseline:** `8380aae67ea8485299123c5e9cacaac2e7eff4b7`
 **Previous:** `6edf7ae`
 **Generated:** 2026-12-28T21:59:38Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -24,7 +25,7 @@ classification:
 ## Claim(s)
 
 1. test_replay_drift explicitly enumerates the required independent verification flags
-2. No existing tests were modified or deleted during this change.
+2. Existing test file modified, retained in tree.
 
 ---
 
@@ -37,9 +38,9 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`8380aae`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/8380aae67ea8485299123c5e9cacaac2e7eff4b7))
+**Scope Inventory** (SHA: [`cce1b89`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/cce1b8902a7afe10c10a77e6d6766d70aeb3c386))
 
-- [`tests/test_pilot_evidence.py#L46-L55`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/8380aae67ea8485299123c5e9cacaac2e7eff4b7/tests/test_pilot_evidence.py#L46-L55)
+- [`tests/test_pilot_evidence.py#L46-L55`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/cce1b8902a7afe10c10a77e6d6766d70aeb3c386/tests/test_pilot_evidence.py#L46-L55)
 
 ### Class A (Execution Evidence)
 
@@ -59,7 +60,7 @@ classification:
 **Search methodology:** Ran `git diff --cached` and scanned for regression indicators.
 
 - Test file deletions: **none**
-- Test file modifications: **none**
+- Test file modifications: `tests/test_pilot_evidence.py`
 - Deleted assertions (`assert` removals in diff): **none found**
 - Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
 
@@ -84,7 +85,7 @@ fb1fd90 test: separate ledger checks from report execution
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
 | 1 | test_replay_drift explicitly enumerates the required indepen... | symbol | 0 tests call `test_replay_drift` | FAIL UNVERIFIED |
-| 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
+| 2 | Existing test file modified, retained in tree. | structural | Class C: test edit inspected | PASS VERIFIED |
 
 **Verdict summary:** 1 verified, 1 unverified, 0 manual review.
 ---

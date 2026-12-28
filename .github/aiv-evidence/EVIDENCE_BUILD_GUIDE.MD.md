@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `BUILD_GUIDE.md`
-**Commit:** `e373e01`
+**Commit:** `b370ddfadd80d3cf04d82faecb1e2a74d3828736`
+**Baseline:** `e373e017de2484a5c680b8dc53c255d9bdf7a762`
 **Previous:** `2f7cb5e`
 **Generated:** 2026-12-28T23:26:11Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,22 +38,22 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`e373e01`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/e373e017de2484a5c680b8dc53c255d9bdf7a762))
+**Scope Inventory** (SHA: [`b370ddf`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/b370ddfadd80d3cf04d82faecb1e2a74d3828736))
 
-- [`BUILD_GUIDE.md#L3-L5`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L3-L5)
-- [`BUILD_GUIDE.md#L66`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L66)
-- [`BUILD_GUIDE.md#L69-L70`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L69-L70)
-- [`BUILD_GUIDE.md#L100`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L100)
-- [`BUILD_GUIDE.md#L156`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L156)
-- [`BUILD_GUIDE.md#L164`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L164)
-- [`BUILD_GUIDE.md#L240-L242`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L240-L242)
-- [`BUILD_GUIDE.md#L245-L248`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L245-L248)
-- [`BUILD_GUIDE.md#L252-L253`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L252-L253)
-- [`BUILD_GUIDE.md#L255-L256`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L255-L256)
-- [`BUILD_GUIDE.md#L259`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L259)
-- [`BUILD_GUIDE.md#L262`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L262)
-- [`BUILD_GUIDE.md#L266-L271`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L266-L271)
-- [`BUILD_GUIDE.md#L278-L279`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/e373e017de2484a5c680b8dc53c255d9bdf7a762/BUILD_GUIDE.md#L278-L279)
+- [`BUILD_GUIDE.md#L3-L5`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L3-L5)
+- [`BUILD_GUIDE.md#L66`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L66)
+- [`BUILD_GUIDE.md#L69-L70`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L69-L70)
+- [`BUILD_GUIDE.md#L100`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L100)
+- [`BUILD_GUIDE.md#L156`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L156)
+- [`BUILD_GUIDE.md#L164`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L164)
+- [`BUILD_GUIDE.md#L240-L242`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L240-L242)
+- [`BUILD_GUIDE.md#L245-L248`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L245-L248)
+- [`BUILD_GUIDE.md#L252-L253`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L252-L253)
+- [`BUILD_GUIDE.md#L255-L256`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L255-L256)
+- [`BUILD_GUIDE.md#L259`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L259)
+- [`BUILD_GUIDE.md#L262`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L262)
+- [`BUILD_GUIDE.md#L266-L271`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L266-L271)
+- [`BUILD_GUIDE.md#L278-L279`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/BUILD_GUIDE.md#L278-L279)
 
 ### Class A (Execution Evidence)
 

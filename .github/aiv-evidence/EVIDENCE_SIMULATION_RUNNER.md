@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/simulation_runner.py`
-**Commit:** `a7892a3`
+**Commit:** `dda18501720e82907239f0c3878e3e9a9afe72bf`
+**Baseline:** `a7892a38170866f3708bde106c8e279a606495cd`
 **Previous:** `1a469d8`
 **Generated:** 2026-12-28T23:25:07Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,23 +38,23 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`a7892a3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/a7892a38170866f3708bde106c8e279a606495cd))
+**Scope Inventory** (SHA: [`dda1850`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/dda18501720e82907239f0c3878e3e9a9afe72bf))
 
-- [`src/simulation_runner.py#L1-L2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L1-L2)
-- [`src/simulation_runner.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L4)
-- [`src/simulation_runner.py#L6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L6)
-- [`src/simulation_runner.py#L9-L10`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L9-L10)
-- [`src/simulation_runner.py#L12-L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L12-L13)
-- [`src/simulation_runner.py#L15-L27`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L15-L27)
-- [`src/simulation_runner.py#L33-L35`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L33-L35)
-- [`src/simulation_runner.py#L38-L40`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L38-L40)
-- [`src/simulation_runner.py#L47`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L47)
-- [`src/simulation_runner.py#L51`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L51)
-- [`src/simulation_runner.py#L55`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L55)
-- [`src/simulation_runner.py#L61-L63`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L61-L63)
-- [`src/simulation_runner.py#L65-L66`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L65-L66)
-- [`src/simulation_runner.py#L70-L88`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L70-L88)
-- [`src/simulation_runner.py#L90-L170`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a7892a38170866f3708bde106c8e279a606495cd/src/simulation_runner.py#L90-L170)
+- [`src/simulation_runner.py#L1-L2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L1-L2)
+- [`src/simulation_runner.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L4)
+- [`src/simulation_runner.py#L6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L6)
+- [`src/simulation_runner.py#L9-L10`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L9-L10)
+- [`src/simulation_runner.py#L12-L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L12-L13)
+- [`src/simulation_runner.py#L15-L27`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L15-L27)
+- [`src/simulation_runner.py#L33-L35`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L33-L35)
+- [`src/simulation_runner.py#L38-L40`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L38-L40)
+- [`src/simulation_runner.py#L47`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L47)
+- [`src/simulation_runner.py#L51`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L51)
+- [`src/simulation_runner.py#L55`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L55)
+- [`src/simulation_runner.py#L61-L63`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L61-L63)
+- [`src/simulation_runner.py#L65-L66`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L65-L66)
+- [`src/simulation_runner.py#L70-L88`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L70-L88)
+- [`src/simulation_runner.py#L90-L170`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/simulation_runner.py#L90-L170)
 
 ### Class A (Execution Evidence)
 

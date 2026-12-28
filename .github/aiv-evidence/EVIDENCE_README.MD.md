@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `README.md`
-**Commit:** `b370ddf`
+**Commit:** `a51932cedd59018c27b8aa0a1d88f3879459b4ea`
+**Baseline:** `b370ddfadd80d3cf04d82faecb1e2a74d3828736`
 **Previous:** `fa20976`
 **Generated:** 2026-12-28T23:26:15Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,14 +38,14 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`b370ddf`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/b370ddfadd80d3cf04d82faecb1e2a74d3828736))
+**Scope Inventory** (SHA: [`a51932c`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/a51932cedd59018c27b8aa0a1d88f3879459b4ea))
 
-- [`README.md#L56`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L56)
-- [`README.md#L68`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L68)
-- [`README.md#L70`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L70)
-- [`README.md#L82`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L82)
-- [`README.md#L86`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L86)
-- [`README.md#L91`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L91)
+- [`README.md#L56`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a51932cedd59018c27b8aa0a1d88f3879459b4ea/README.md#L56)
+- [`README.md#L68`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a51932cedd59018c27b8aa0a1d88f3879459b4ea/README.md#L68)
+- [`README.md#L70`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a51932cedd59018c27b8aa0a1d88f3879459b4ea/README.md#L70)
+- [`README.md#L82`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a51932cedd59018c27b8aa0a1d88f3879459b4ea/README.md#L82)
+- [`README.md#L86`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a51932cedd59018c27b8aa0a1d88f3879459b4ea/README.md#L86)
+- [`README.md#L91`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/a51932cedd59018c27b8aa0a1d88f3879459b4ea/README.md#L91)
 
 ### Class A (Execution Evidence)
 

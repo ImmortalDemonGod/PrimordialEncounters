@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/constants.py`
-**Commit:** `db5ae31`
+**Commit:** `c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6`
+**Baseline:** `db5ae31cab576c9c4752bd9852ccf1a557b8c786`
 **Generated:** 2026-12-28T23:23:52Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,12 +37,12 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`db5ae31`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/db5ae31cab576c9c4752bd9852ccf1a557b8c786))
+**Scope Inventory** (SHA: [`c8ca3e6`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6))
 
-- [`src/constants.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/db5ae31cab576c9c4752bd9852ccf1a557b8c786/src/constants.py#L4)
-- [`src/constants.py#L7-L8`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/db5ae31cab576c9c4752bd9852ccf1a557b8c786/src/constants.py#L7-L8)
-- [`src/constants.py#L11-L12`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/db5ae31cab576c9c4752bd9852ccf1a557b8c786/src/constants.py#L11-L12)
-- [`src/constants.py#L23-L29`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/db5ae31cab576c9c4752bd9852ccf1a557b8c786/src/constants.py#L23-L29)
+- [`src/constants.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/constants.py#L4)
+- [`src/constants.py#L7-L8`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/constants.py#L7-L8)
+- [`src/constants.py#L11-L12`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/constants.py#L11-L12)
+- [`src/constants.py#L23-L29`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/c8ca3e68a87cf49797ab3ee06babc46ca0f92aa6/src/constants.py#L23-L29)
 
 ### Class A (Execution Evidence)
 

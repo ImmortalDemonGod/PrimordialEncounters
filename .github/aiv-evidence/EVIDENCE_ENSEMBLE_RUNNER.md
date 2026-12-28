@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/ensemble_runner.py`
-**Commit:** `dda1850`
+**Commit:** `71fb918858de1d6e4f9b5f5220441717fea535e5`
+**Baseline:** `dda18501720e82907239f0c3878e3e9a9afe72bf`
 **Generated:** 2026-12-28T23:25:13Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
@@ -36,13 +37,13 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`dda1850`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/dda18501720e82907239f0c3878e3e9a9afe72bf))
+**Scope Inventory** (SHA: [`71fb918`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/71fb918858de1d6e4f9b5f5220441717fea535e5))
 
-- [`src/ensemble_runner.py#L1-L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/ensemble_runner.py#L1-L4)
-- [`src/ensemble_runner.py#L29-L37`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/ensemble_runner.py#L29-L37)
-- [`src/ensemble_runner.py#L157`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/ensemble_runner.py#L157)
-- [`src/ensemble_runner.py#L169`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/ensemble_runner.py#L169)
-- [`src/ensemble_runner.py#L429-L431`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/dda18501720e82907239f0c3878e3e9a9afe72bf/src/ensemble_runner.py#L429-L431)
+- [`src/ensemble_runner.py#L1-L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/src/ensemble_runner.py#L1-L4)
+- [`src/ensemble_runner.py#L29-L37`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/src/ensemble_runner.py#L29-L37)
+- [`src/ensemble_runner.py#L157`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/src/ensemble_runner.py#L157)
+- [`src/ensemble_runner.py#L169`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/src/ensemble_runner.py#L169)
+- [`src/ensemble_runner.py#L429-L431`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/71fb918858de1d6e4f9b5f5220441717fea535e5/src/ensemble_runner.py#L429-L431)
 
 ### Class A (Execution Evidence)
 

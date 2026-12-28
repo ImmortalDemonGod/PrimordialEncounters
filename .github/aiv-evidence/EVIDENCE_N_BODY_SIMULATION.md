@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/n_body_simulation.py`
-**Commit:** `2d812a2`
+**Commit:** `af59304fd33ea679768a18c5c8cc4dcae1bf00af`
+**Baseline:** `2d812a2237b1bf6dc889873404d92c9d44fe536d`
 **Previous:** `37b6056`
 **Generated:** 2026-12-28T23:24:07Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,14 +38,14 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`2d812a2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2d812a2237b1bf6dc889873404d92c9d44fe536d))
+**Scope Inventory** (SHA: [`af59304`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/af59304fd33ea679768a18c5c8cc4dcae1bf00af))
 
-- [`src/n_body_simulation.py#L2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L2)
-- [`src/n_body_simulation.py#L4-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L4-L7)
-- [`src/n_body_simulation.py#L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L13)
-- [`src/n_body_simulation.py#L36`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L36)
-- [`src/n_body_simulation.py#L206-L207`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L206-L207)
-- [`src/n_body_simulation.py#L233-L234`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2d812a2237b1bf6dc889873404d92c9d44fe536d/src/n_body_simulation.py#L233-L234)
+- [`src/n_body_simulation.py#L2`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L2)
+- [`src/n_body_simulation.py#L4-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L4-L7)
+- [`src/n_body_simulation.py#L13`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L13)
+- [`src/n_body_simulation.py#L36`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L36)
+- [`src/n_body_simulation.py#L206-L207`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L206-L207)
+- [`src/n_body_simulation.py#L233-L234`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/af59304fd33ea679768a18c5c8cc4dcae1bf00af/src/n_body_simulation.py#L233-L234)
 
 ### Class A (Execution Evidence)
 
@@ -73,6 +74,8 @@ classification:
 - Test file modifications: **none**
 - Deleted assertions (`assert` removals in diff): **none found**
 - Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
+
+Historical correction [37b6056](https://github.com/ImmortalDemonGod/PrimordialEncounters/commit/37b6056038569e50e18704b377b5bebc2620da2d) · The earlier clock calibration intentionally removed assert np.isclose(self.sim.G, analytic_G). The old analytic value was incompatible with the physical clock. Both modules now use G_CODE. The current diff removes no assertion.
 
 ### Class F (Provenance Evidence)
 

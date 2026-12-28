@@ -1,7 +1,8 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/ranging.py`
-**Commit:** `55d158a`
+**Commit:** `31c899c58466c904c2a3e441a72eefdc44ef1a03`
+**Baseline:** `55d158a716526f5a263a47e2658cc89b164351ef`
 **Previous:** `1db6e4c`
 **Generated:** 2026-12-28T01:16:52Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
@@ -37,10 +38,10 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`55d158a`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/55d158a716526f5a263a47e2658cc89b164351ef))
+**Scope Inventory** (SHA: [`31c899c`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/31c899c58466c904c2a3e441a72eefdc44ef1a03))
 
-- [`src/ranging.py#L6-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/55d158a716526f5a263a47e2658cc89b164351ef/src/ranging.py#L6-L7)
-- [`src/ranging.py#L41-L50`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/55d158a716526f5a263a47e2658cc89b164351ef/src/ranging.py#L41-L50)
+- [`src/ranging.py#L6-L7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/31c899c58466c904c2a3e441a72eefdc44ef1a03/src/ranging.py#L6-L7)
+- [`src/ranging.py#L41-L50`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/31c899c58466c904c2a3e441a72eefdc44ef1a03/src/ranging.py#L41-L50)
 
 ### Class A (Execution Evidence)
 
