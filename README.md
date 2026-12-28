@@ -1,5 +1,9 @@
 # PrimordialEncounters
 
+## Why this project exists
+
+Can we recover the signal of a primordial black hole flyby in real Solar System tracking data after fitting planetary orbits? We aim to find out by injecting known signals into measured data, repeating the fit and counting recoveries and false alarms. Our goal is a validated detection method or a defensible account of which signals the data cannot resolve and why.
+
 *If dark matter is made of primordial black holes, could we catch one crossing the Solar System?*
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
