@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `tests/test_physical_clock.py`
-**Commit:** `9f6d26f`
-**Generated:** 2026-12-28T01:12:49Z
+**Commit:** `2f39bc7`
+**Previous:** `37cac2a`
+**Generated:** 2026-12-28T01:17:19Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -17,12 +18,12 @@ classification:
   blast_radius: "tests/test_physical_clock.py"
   classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:12:49Z"
+  classified_at: "2026-12-28T01:17:19Z"
 ```
 
 ## Claim(s)
 
-1. test_circular_orbit compares the quarter and full orbit against independent physical values
+1. test_circular_orbit pins quarter-period position and speed
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -36,15 +37,15 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`9f6d26f`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/9f6d26f8c7fab1cf2be103576a75b98d5e55d03b))
+**Scope Inventory** (SHA: [`2f39bc7`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/2f39bc765734f6b22f4b05bfed6d5e6df3382637))
 
-- [`tests/test_physical_clock.py#L1-L29`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/9f6d26f8c7fab1cf2be103576a75b98d5e55d03b/tests/test_physical_clock.py#L1-L29)
+- [`tests/test_physical_clock.py#L4`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f39bc765734f6b22f4b05bfed6d5e6df3382637/tests/test_physical_clock.py#L4)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`test_circular_orbit`** (L1-L29): FAIL -- WARNING: No tests import or call `test_circular_orbit`
+- **`<module>`** (L4): FAIL -- WARNING: No tests import or call `<module>`
 
 **Coverage summary:** 0/1 symbols verified by tests.
 
@@ -71,21 +72,21 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+2f39bc7 style: group pilot test imports
+6bf1bb3 test: cover tag correction and nuisance absorption
+37cac2a test: reproduce wrong orbit under the production clock
 6557cb2 fix(n_body): guarded _label_of() everywhere + pin kick no-op — completes the label machinery (review #52/#54, CodeRabbit)
 f3e9458 test(primordial-f004-walk-tests): tests/test_primordial_f004_walk.py
-926396d test(primordial-f004-walk-tests): tests/primordial-f004-walk.bug-catalog.md
-39900e0 ownership: write out 'astronomical_units' in full — no half-abbreviated names
-82684c2 fix(tests+sampler): derive conversion from src.constants; align tests to renamed constant
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | test_circular_orbit compares the quarter and full orbit agai... | symbol | 0 tests call `test_circular_orbit` | FAIL UNVERIFIED |
+| 1 | test_circular_orbit pins quarter-period position and speed | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
-**Verdict summary:** 1 verified, 1 unverified, 0 manual review.
+**Verdict summary:** 1 verified, 0 unverified, 1 manual review.
 ---
 
 ## Verification Methodology
@@ -98,4 +99,4 @@ Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/ty
 
 ## Summary
 
-test: reproduce wrong orbit under the production clock
+style: group clock test dependencies

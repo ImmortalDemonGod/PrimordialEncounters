@@ -1,6 +1,7 @@
 """Production clock regression independent of simulation constants."""
 
 import numpy as np
+
 from src.simulation_runner import run_single_simulation
 
 
