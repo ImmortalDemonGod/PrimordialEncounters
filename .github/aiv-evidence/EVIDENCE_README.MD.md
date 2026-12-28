@@ -1,9 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `README.md`
-**Commit:** `fb1fd90`
-**Previous:** `9f6d26f`
-**Generated:** 2026-12-28T21:58:42Z
+**Commit:** `b370ddf`
+**Previous:** `fa20976`
+**Generated:** 2026-12-28T23:26:15Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -16,14 +16,14 @@ classification:
   sod_mode: S1
   critical_surfaces: []
   blast_radius: "README.md"
-  classification_rationale: "Incorrect pilot provenance or scoring could invalidate the full conditional handoff"
+  classification_rationale: "Wrong force or replay semantics can invalidate a conditional measurement"
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T21:58:42Z"
+  classified_at: "2026-12-28T23:26:15Z"
 ```
 
 ## Claim(s)
 
-1. README documents offline ingestion, report invocation and legacy runner exclusion
+1. README names both baseline examples and the combined-force refusal
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,14 +32,19 @@ classification:
 
 ### Class E (Intent Alignment)
 
-- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f7cb5e720becfd767bac19319a749d9b24cc427/BUILD_GUIDE.md](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/2f7cb5e720becfd767bac19319a749d9b24cc427/BUILD_GUIDE.md)
-- **Requirements Verified:** Approved v3.1 Tasks 1, 2 and 8, conditional pilot inventory and independent replay
+- **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900](https://github.com/ImmortalDemonGod/PrimordialEncounters/pull/57#pullrequestreview-6537689900)
+- **Requirements Verified:** Build Guide v3.1 Tasks 2 and 8, verified calibration and conditional replay corrections
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`fb1fd90`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/fb1fd901315c48ddec9e7865336b946e7a371e7e))
+**Scope Inventory** (SHA: [`b370ddf`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/b370ddfadd80d3cf04d82faecb1e2a74d3828736))
 
-- [`README.md#L80-L91`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/fb1fd901315c48ddec9e7865336b946e7a371e7e/README.md#L80-L91)
+- [`README.md#L56`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L56)
+- [`README.md#L68`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L68)
+- [`README.md#L70`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L70)
+- [`README.md#L82`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L82)
+- [`README.md#L86`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L86)
+- [`README.md#L91`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b370ddfadd80d3cf04d82faecb1e2a74d3828736/README.md#L91)
 
 ### Class A (Execution Evidence)
 
@@ -69,18 +74,18 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
-fb1fd90 test: separate ledger checks from report execution
-99df4be test: reject missing replay and inventory drift
-50dbde4 test: catch a single excess-precision duration in either blind copy
-2e9148e test: verify the saved observation report and holdout boundary
-9fe3af6 test: exercise synthetic blind challenges and reject tampering
+a7892a3 test: require sampler keys and refusal before insertion on both body counts
+db5ae31 test: specify calibrated impulses and reject combined forcing
+ec0c6bf test: verify both fixed-mask injection orders and duration-cut failure
+cce1b89 test: enumerate all mandatory replay attestations
+6edf7ae test: challenge mismatched replay ledger and amplitude
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | README documents offline ingestion, report invocation and le... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
+| 1 | README names both baseline examples and the combined-force r... | unresolved | No automatic binding available | REVIEW MANUAL REVIEW |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
 **Verdict summary:** 1 verified, 0 unverified, 1 manual review.
@@ -96,4 +101,4 @@ Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/ty
 
 ## Summary
 
-docs: expose the frozen pilot entry point and migration limits
+docs: describe disabled legacy entry points and inventory clearance
