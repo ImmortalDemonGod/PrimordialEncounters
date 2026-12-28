@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 import rebound
 
-from src.pilot_bundle import evaluate
+from src.pilot_bundle import check_precision, encode, evaluate
 from src.pilot_signal import launch, particle
 from src.search_readiness import audit, main
 
@@ -28,10 +28,18 @@ def test_anonymous_pair(tmp_path, monkeypatch):
     }
     p = blind / "challenge.json"
     p.write_text(json.dumps(payload))
+    with pytest.raises(ValueError, match="precision"):
+        evaluate(config, blind, tmp_path / "leaking")
+    payload["durations_us"] = [
+        [f"{v:.3f}" for v in arm] for arm in payload["durations_us"]
+    ]
+    p.write_text(json.dumps(payload))
     out = tmp_path / "scores"
     evaluate(config, blind, out)
     s = out / "blind_scores.json"
-    assert json.loads(s.read_text())["scores"][0]["amplitude"] == pytest.approx(1.0)
+    assert json.loads(s.read_text())["scores"][0]["amplitude"] == pytest.approx(
+        1.0, abs=0.01
+    )
     s.write_text("{}")
     with pytest.raises(ValueError, match="digest"):
         audit(out, tmp_path)
@@ -66,3 +74,17 @@ def test_one_mass():
     assert sim.N == 1 and pert.N == 2
     assert pert.particles[1].vx < 0 and pert.particles[1].vz < 0
     assert pert.particles[1].m > 0
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_no_precision_channel(index):
+    """A lone high-precision value must poison the challenge regardless of order."""
+    original = np.array([2593643056.162, 1288765555.500, 2999999999.000])
+    injected = original + np.array([0.000012345, -0.000634, 0.0049123])
+    arms = encode([original, injected])
+    assert all(len(value.partition(".")[2]) == 3 for arm in arms for value in arm)
+    assert np.array_equal(check_precision(arms)[0], original)
+    assert np.max(np.abs(check_precision(arms)[1] - injected)) <= 0.000501
+    arms[index][0] = "2593643056.1620001"
+    with pytest.raises(ValueError, match="precision"):
+        check_precision(arms)
