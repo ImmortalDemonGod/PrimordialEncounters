@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/recovery.py`
-**Commit:** `0d2d1b3`
-**Generated:** 2026-12-28T01:15:26Z
+**Commit:** `31c899c`
+**Previous:** `55d158a`
+**Generated:** 2026-12-28T01:16:59Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -17,12 +18,12 @@ classification:
   blast_radius: "src/recovery.py"
   classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:15:26Z"
+  classified_at: "2026-12-28T01:16:59Z"
 ```
 
 ## Claim(s)
 
-1. score refuses an absorbed template instead of fitting an arbitrary amplitude
+1. score exposes the amplitude and postfit uncertainty
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -36,20 +37,18 @@ classification:
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`0d2d1b3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/0d2d1b302727de0a2edf161328fa488268ac4f8a))
+**Scope Inventory** (SHA: [`31c899c`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/31c899c58466c904c2a3e441a72eefdc44ef1a03))
 
-- [`src/recovery.py#L1-L48`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/0d2d1b302727de0a2edf161328fa488268ac4f8a/src/recovery.py#L1-L48)
+- [`src/recovery.py#L38-L48`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/31c899c58466c904c2a3e441a72eefdc44ef1a03/src/recovery.py#L38-L48)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`design`** (L1-L48): FAIL -- WARNING: No tests import or call `design`
-- **`residual`** (unknown): FAIL -- WARNING: No tests import or call `residual`
-- **`score`** (unknown): PASS -- 1 test(s) call `score` directly
+- **`score`** (L38-L48): PASS -- 1 test(s) call `score` directly
   - `tests/test_mars_pilot.py::test_refit`
 
-**Coverage summary:** 1/3 symbols verified by tests.
+**Coverage summary:** 1/1 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -64,6 +63,12 @@ classification:
 - Test file modifications: **none**
 - Deleted assertions (`assert` removals in diff): **none found**
 - Added skip markers (`@pytest.mark.skip`, `@unittest.skip`): **none found**
+
+**Downstream impact analysis (AST):**
+
+- `score` is called by:
+  - `src/pilot_bundle.py::timings`
+  - `src/pilot_bundle.py::evaluate`
 
 ### Class F (Provenance Evidence)
 
@@ -85,7 +90,7 @@ f3e9458 test(primordial-f004-walk-tests): tests/test_primordial_f004_walk.py
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | score refuses an absorbed template instead of fitting an arb... | symbol | 1 test(s) call `score` | PASS VERIFIED |
+| 1 | score exposes the amplitude and postfit uncertainty | symbol | 1 test(s) call `score` | PASS VERIFIED |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
 **Verdict summary:** 2 verified, 0 unverified, 0 manual review.
@@ -94,11 +99,11 @@ f3e9458 test(primordial-f004-walk-tests): tests/test_primordial_f004_walk.py
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/3 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/1 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-feat: fit both hypotheses and reject nuisance degeneracy
+style: use explicit fit report fields

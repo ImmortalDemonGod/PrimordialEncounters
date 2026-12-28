@@ -35,14 +35,14 @@ def score(y, template, x, sigma):
         raise ValueError("unidentifiable signal")
     amp = max(0.0, float(h @ base / (norm**2)))
     fitted, alt = residual(y - amp * template, x)
-    return dict(
-        amplitude=amp,
-        uncertainty=sigma / norm,
-        delta_chi2=float((base @ base - fitted @ fitted) / sigma**2),
-        nuisance=coef.tolist(),
-        alternative=alt.tolist(),
-        pre_norm=float(np.linalg.norm(template)),
-        post_norm=float(norm),
-        residual_m=base.tolist(),
-        alternative_m=fitted.tolist(),
-    )
+    return {
+        "amplitude": amp,
+        "uncertainty": sigma / norm,
+        "delta_chi2": float((base @ base - fitted @ fitted) / sigma**2),
+        "nuisance": coef.tolist(),
+        "alternative": alt.tolist(),
+        "pre_norm": float(np.linalg.norm(template)),
+        "post_norm": float(norm),
+        "residual_m": base.tolist(),
+        "alternative_m": fitted.tolist(),
+    }
