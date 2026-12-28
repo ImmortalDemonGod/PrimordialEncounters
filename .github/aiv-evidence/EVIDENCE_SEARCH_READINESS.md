@@ -1,8 +1,9 @@
 # AIV Evidence File (v1.0)
 
 **File:** `src/search_readiness.py`
-**Commit:** `b3fd4fb`
-**Generated:** 2026-12-28T01:17:57Z
+**Commit:** `524bce3`
+**Previous:** `caf6b79`
+**Generated:** 2026-12-28T01:28:08Z
 **Protocol:** AIV v2.0 + Addendum 2.7 (Zero-Touch Mandate)
 
 ---
@@ -17,12 +18,12 @@ classification:
   blast_radius: "src/search_readiness.py"
   classification_rationale: "Shared search pipeline and orbit calibration. Component-wide evidence and regression checks required."
   classified_by: "Miguel Ingram"
-  classified_at: "2026-12-28T01:17:57Z"
+  classified_at: "2026-12-28T01:28:08Z"
 ```
 
 ## Claim(s)
 
-1. audit rejects modified score receipts and refuses production eligibility
+1. audit requires matching one-nanosecond attestations from custodian and scorer
 2. No existing tests were modified or deleted during this change.
 
 ---
@@ -32,25 +33,24 @@ classification:
 ### Class E (Intent Alignment)
 
 - **Link:** [https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29](https://github.com/ImmortalDemonGod/PrimordialEncounters/issues/29)
-- **Requirements Verified:** Approved Build Guide v3.1: qualify Mars tracking recovery without claiming independent detection
+- **Requirements Verified:** Approved v3.1 Task 2: reject any side channel that reveals the hidden assignment
 
 ### Class B (Referential Evidence)
 
-**Scope Inventory** (SHA: [`b3fd4fb`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/b3fd4fb7061a292f9bc9b1d1c6a9bd892bec4259))
+**Scope Inventory** (SHA: [`524bce3`](https://github.com/ImmortalDemonGod/PrimordialEncounters/tree/524bce3f9d01f656e253138115f9ec27c728b34b))
 
-- [`src/search_readiness.py#L1-L94`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/b3fd4fb7061a292f9bc9b1d1c6a9bd892bec4259/src/search_readiness.py#L1-L94)
+- [`src/search_readiness.py#L23-L24`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/524bce3f9d01f656e253138115f9ec27c728b34b/src/search_readiness.py#L23-L24)
+- [`src/search_readiness.py#L48`](https://github.com/ImmortalDemonGod/PrimordialEncounters/blob/524bce3f9d01f656e253138115f9ec27c728b34b/src/search_readiness.py#L48)
 
 ### Class A (Execution Evidence)
 
 **Per-symbol test coverage (AST analysis):**
 
-- **`verify_receipts`** (L1-L94): FAIL -- WARNING: No tests import or call `verify_receipts`
-- **`audit`** (unknown): PASS -- 1 test(s) call `audit` directly
-  - `tests/test_search_readiness.py::test_anonymous_pair`
-- **`main`** (unknown): PASS -- 1 test(s) call `main` directly
+- **`verify_receipts`** (L23-L24): FAIL -- WARNING: No tests import or call `verify_receipts`
+- **`audit`** (L48): PASS -- 1 test(s) call `audit` directly
   - `tests/test_search_readiness.py::test_anonymous_pair`
 
-**Coverage summary:** 2/3 symbols verified by tests.
+**Coverage summary:** 1/2 symbols verified by tests.
 
 ### Code Quality (Linting & Types)
 
@@ -75,18 +75,18 @@ No covering test files found.
 **Recent test directory history** (`git log --oneline -5 -- tests/`):
 
 ```
+50dbde4 test: catch a single excess-precision duration in either blind copy
+2e9148e test: verify the saved observation report and holdout boundary
 9fe3af6 test: exercise synthetic blind challenges and reject tampering
 d0b93f9 style: group clock test dependencies
 2f39bc7 style: group pilot test imports
-6bf1bb3 test: cover tag correction and nuisance absorption
-37cac2a test: reproduce wrong orbit under the production clock
 ```
 
 ## Claim Verification Matrix
 
 | # | Claim | Type | Evidence | Verdict |
 |---|-------|------|----------|---------|
-| 1 | audit rejects modified score receipts and refuses production... | symbol | 1 test(s) call `audit` | PASS VERIFIED |
+| 1 | audit requires matching one-nanosecond attestations from cus... | symbol | 1 test(s) call `audit` | PASS VERIFIED |
 | 2 | No existing tests were modified or deleted during this chang... | structural | Class C: all structural indicators clean | PASS VERIFIED |
 
 **Verdict summary:** 2 verified, 0 unverified, 0 manual review.
@@ -95,11 +95,11 @@ d0b93f9 style: group clock test dependencies
 ## Verification Methodology
 
 **Zero-Touch Mandate:** Verifier inspects artifacts only.
-Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (2/3 symbols verified), anti-cheat scan.
+Evidence collected by `aiv commit` running: git diff (scope inventory), AST symbol-to-test binding (1/2 symbols verified), anti-cheat scan.
 Ruff/mypy results are in Code Quality (not Class A) because they prove syntax/types, not behavior.
 
 ---
 
 ## Summary
 
-feat: enforce conditional audit and separate operator roles
+fix: require identical precision attestations for conditional audit

@@ -20,6 +20,8 @@ def verify_receipts(run, private):
         raise ValueError("unwitnessed score")
     scores = json.loads(path.read_text())
     key = json.loads((private / "truth.json").read_text())
+    if key.get("grid_ns") != 1 or scores.get("grid_ns") != 1:
+        raise ValueError("missing DSN precision attestation")
     for field in ("configuration", "challenge"):
         if key[field] != scores[field]:
             raise ValueError("inconsistent inputs")
@@ -43,6 +45,7 @@ def audit(run, private):
         "engineering_checks": ok,
         "production_eligible": False,
         "measured_passes": len(rows),
+        "grid_ns": 1,
         "independent_solver_max_m": maximum,
         "correct_rank": ranked,
         "relative_error": error,
